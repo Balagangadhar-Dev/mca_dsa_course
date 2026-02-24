@@ -1,0 +1,2512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data Science & Analytics — Complete Course</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Sora:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root {
+  --bg: #060910;
+  --surface: #0d1117;
+  --surface2: #161b22;
+  --border: #21262d;
+  --accent: #00d4ff;
+  --accent2: #7c3aed;
+  --accent3: #f59e0b;
+  --accent4: #10b981;
+  --text: #e6edf3;
+  --muted: #8b949e;
+  --glow: rgba(0,212,255,0.15);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Sora', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  line-height: 1.7;
+}
+
+/* ====== ANIMATED BG ====== */
+.hero-bg {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.grid-lines {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  animation: drift 20s ease-in-out infinite alternate;
+}
+.orb1 { width:600px;height:600px;top:-200px;left:-200px;background:rgba(0,212,255,0.07); }
+.orb2 { width:500px;height:500px;bottom:-150px;right:-150px;background:rgba(124,58,237,0.08);animation-delay:-7s; }
+.orb3 { width:400px;height:400px;top:50%;left:40%;background:rgba(16,185,129,0.05);animation-delay:-14s; }
+@keyframes drift { 0%{transform:translate(0,0) scale(1)} 100%{transform:translate(60px,40px) scale(1.1)} }
+
+/* ====== NAV ====== */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  background: rgba(6,9,16,0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 2rem;
+}
+.nav-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+.nav-logo {
+  font-family: 'Space Mono', monospace;
+  font-size: 1.1rem;
+  color: var(--accent);
+  letter-spacing: -0.02em;
+}
+.nav-logo span { color: var(--text); }
+.nav-links {
+  display: flex;
+  gap: 0.25rem;
+  list-style: none;
+}
+.nav-links a {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 6px;
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  transition: all 0.2s;
+}
+.nav-links a:hover { color: var(--accent); background: var(--glow); }
+.unit-badge {
+  width: 18px; height: 18px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  font-weight: 700;
+}
+
+/* ====== HERO ====== */
+.hero {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 6rem 2rem 4rem;
+}
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(0,212,255,0.08);
+  border: 1px solid rgba(0,212,255,0.2);
+  border-radius: 100px;
+  padding: 0.4rem 1rem;
+  font-size: 0.78rem;
+  font-family: 'Space Mono', monospace;
+  color: var(--accent);
+  margin-bottom: 2rem;
+  animation: fadeUp 0.8s ease forwards;
+}
+.hero-tag::before { content:'●'; animation: pulse 2s ease-in-out infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+@keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+
+.hero h1 {
+  font-size: clamp(2.5rem, 6vw, 5.5rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  animation: fadeUp 0.8s 0.1s ease forwards;
+  opacity: 0;
+}
+.hero h1 .line1 { display: block; color: var(--text); }
+.hero h1 .line2 {
+  display: block;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.hero-sub {
+  margin-top: 1.5rem;
+  font-size: 1.15rem;
+  color: var(--muted);
+  max-width: 640px;
+  animation: fadeUp 0.8s 0.2s ease forwards;
+  opacity: 0;
+}
+.hero-stats {
+  display: flex;
+  gap: 3rem;
+  margin-top: 3rem;
+  animation: fadeUp 0.8s 0.3s ease forwards;
+  opacity: 0;
+}
+.stat { text-align: center; }
+.stat-num {
+  font-family: 'Space Mono', monospace;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+.stat-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+
+.hero-units {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 3rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  animation: fadeUp 0.8s 0.4s ease forwards;
+  opacity: 0;
+}
+.unit-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border: 1px solid;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.25s;
+}
+.unit-pill:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.4); }
+
+/* ====== MAIN CONTENT ====== */
+main {
+  position: relative;
+  z-index: 1;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 4rem 2rem 8rem;
+}
+
+/* ====== UNIT SECTIONS ====== */
+.unit-section {
+  margin-bottom: 8rem;
+}
+.unit-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border);
+}
+.unit-num {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.7rem;
+  border-radius: 6px;
+  white-space: nowrap;
+  margin-top: 0.3rem;
+}
+.unit-title-block h2 {
+  font-size: 2.2rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+.unit-title-block p {
+  color: var(--muted);
+  margin-top: 0.5rem;
+  font-size: 1rem;
+}
+
+/* ====== TOPIC CARDS ====== */
+.topic {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 2rem;
+  margin-bottom: 2rem;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.topic:hover {
+  border-color: rgba(0,212,255,0.2);
+  box-shadow: 0 0 40px rgba(0,212,255,0.05);
+}
+.topic-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+.topic-icon {
+  width: 44px; height: 44px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  flex-shrink: 0;
+}
+.topic-header h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.topic-header small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-family: 'Space Mono', monospace;
+  margin-top: 2px;
+}
+.topic p {
+  color: #c9d1d9;
+  line-height: 1.8;
+  margin-bottom: 1rem;
+}
+
+/* ====== INFO BOXES ====== */
+.info-box {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border-radius: 10px;
+  margin: 1rem 0;
+  font-size: 0.9rem;
+}
+.info-box.blue { background: rgba(0,212,255,0.06); border-left: 3px solid var(--accent); }
+.info-box.purple { background: rgba(124,58,237,0.08); border-left: 3px solid var(--accent2); }
+.info-box.amber { background: rgba(245,158,11,0.07); border-left: 3px solid var(--accent3); }
+.info-box.green { background: rgba(16,185,129,0.07); border-left: 3px solid var(--accent4); }
+.info-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 0.1rem; }
+
+/* ====== CODE BLOCKS ====== */
+.code-block {
+  margin: 1.5rem 0;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 1rem;
+  background: #1c2128;
+  border-bottom: 1px solid var(--border);
+}
+.code-header span {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.code-header span::before { content:'🐍'; }
+.code-dots { display:flex;gap:6px; }
+.code-dots i { width:12px;height:12px;border-radius:50%; }
+.code-dots i:nth-child(1){background:#ff5f57}
+.code-dots i:nth-child(2){background:#ffbd2e}
+.code-dots i:nth-child(3){background:#28c840}
+.code-block pre { margin: 0 !important; border-radius: 0 !important; max-height: 500px; overflow-y: auto; }
+.code-block code { font-family: 'JetBrains Mono', monospace !important; font-size: 0.83rem !important; }
+
+/* ====== FORMULA ====== */
+.formula-box {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.5rem 2rem;
+  text-align: center;
+  margin: 1.5rem 0;
+  font-size: 1.1rem;
+  overflow-x: auto;
+}
+.formula-label {
+  font-size: 0.75rem;
+  font-family: 'Space Mono', monospace;
+  color: var(--muted);
+  margin-bottom: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* ====== GRID CARDS ====== */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+.card-item {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.25rem;
+  transition: all 0.2s;
+}
+.card-item:hover { transform: translateY(-3px); border-color: rgba(0,212,255,0.2); }
+.card-item h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.5rem; }
+.card-item p { font-size: 0.83rem; color: var(--muted); line-height: 1.6; }
+.card-emoji { font-size: 1.5rem; margin-bottom: 0.75rem; display: block; }
+
+/* ====== VISUAL CONTAINERS ====== */
+.visual-box {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.5rem;
+  margin: 1.5rem 0;
+}
+.visual-box h4 {
+  font-size: 0.85rem;
+  font-family: 'Space Mono', monospace;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 1rem;
+}
+
+/* ====== COMPARISON TABLE ====== */
+.comp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  margin: 1.5rem 0;
+}
+.comp-table th {
+  background: var(--surface2);
+  padding: 0.75rem 1rem;
+  text-align: left;
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  border-bottom: 2px solid var(--border);
+}
+.comp-table td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border);
+  color: #c9d1d9;
+}
+.comp-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+/* ====== PROCESS FLOW ====== */
+.flow {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin: 1.5rem 0;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+}
+.flow-step {
+  flex-shrink: 0;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+  text-align: center;
+  min-width: 110px;
+}
+.flow-step .step-num {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--accent);
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+  text-transform: uppercase;
+}
+.flow-step .step-label { font-size: 0.8rem; font-weight: 600; line-height: 1.3; }
+.flow-arrow {
+  color: var(--muted);
+  font-size: 1.2rem;
+  padding: 0 0.4rem;
+  flex-shrink: 0;
+}
+
+/* ====== RESOURCES ====== */
+.resources {
+  background: linear-gradient(135deg, rgba(124,58,237,0.08), rgba(0,212,255,0.05));
+  border: 1px solid rgba(124,58,237,0.2);
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+  margin-top: 1.5rem;
+}
+.resources h4 {
+  font-size: 0.8rem;
+  font-family: 'Space Mono', monospace;
+  color: var(--accent2);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.resources ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+.resources li { display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; }
+.resources a { color: var(--accent); text-decoration: none; transition: opacity 0.2s; }
+.resources a:hover { opacity: 0.75; text-decoration: underline; }
+.res-tag {
+  font-size: 0.65rem;
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+  font-family: 'Space Mono', monospace;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* ====== LIFECYCLE DIAGRAM ====== */
+.lifecycle {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0;
+  margin: 1.5rem 0;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.lc-step {
+  padding: 1.25rem 0.75rem;
+  text-align: center;
+  position: relative;
+}
+.lc-step::after {
+  content: '›';
+  position: absolute;
+  right: -6px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.4rem;
+  color: var(--muted);
+  z-index: 1;
+}
+.lc-step:last-child::after { display: none; }
+.lc-icon { font-size: 1.5rem; margin-bottom: 0.5rem; display: block; }
+.lc-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+
+/* ====== DISTRIBUTION VIZ ====== */
+.dist-viz {
+  height: 200px;
+  position: relative;
+  margin: 1rem 0;
+}
+
+/* ====== UNIT COLOR THEMES ====== */
+.u1 { --uc: #00d4ff; --ucbg: rgba(0,212,255,0.1); }
+.u2 { --uc: #7c3aed; --ucbg: rgba(124,58,237,0.1); }
+.u3 { --uc: #f59e0b; --ucbg: rgba(245,158,11,0.1); }
+.u4 { --uc: #10b981; --ucbg: rgba(16,185,129,0.1); }
+.u5 { --uc: #f43f5e; --ucbg: rgba(244,63,94,0.1); }
+
+.unit-section .unit-num { color: var(--uc); background: var(--ucbg); border: 1px solid color-mix(in srgb, var(--uc) 30%, transparent); }
+
+/* ====== FOOTER ====== */
+footer {
+  position: relative;
+  z-index: 1;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  padding: 3rem 2rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+footer strong { color: var(--accent); }
+
+/* ====== RESPONSIVE ====== */
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .lifecycle { grid-template-columns: repeat(3, 1fr); }
+  .lifecycle .lc-step::after { display: none; }
+  .hero-stats { gap: 2rem; }
+  .flow { flex-wrap: nowrap; }
+}
+
+/* Sticky TOC hidden on small */
+.toc-sidebar {
+  display: none;
+}
+
+/* Special highlight */
+.highlight-text {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 700;
+}
+
+/* Tags */
+.tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0; }
+.tag {
+  font-size: 0.72rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 100px;
+  font-family: 'Space Mono', monospace;
+  font-weight: 700;
+}
+
+/* Step list */
+.step-list { list-style: none; counter-reset: steps; margin: 1rem 0; }
+.step-list li {
+  counter-increment: steps;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.9rem;
+  color: #c9d1d9;
+}
+.step-list li::before {
+  content: counter(steps);
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--accent);
+  font-family: 'Space Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+}
+</style>
+</head>
+<body>
+
+<div class="hero-bg">
+  <div class="grid-lines"></div>
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">DS<span>&</span>A</div>
+    <ul class="nav-links">
+      <li><a href="#unit1"><span class="unit-badge" style="background:rgba(0,212,255,0.15);color:#00d4ff">I</span>Intro</a></li>
+      <li><a href="#unit2"><span class="unit-badge" style="background:rgba(124,58,237,0.15);color:#7c3aed">II</span>Stats</a></li>
+      <li><a href="#unit3"><span class="unit-badge" style="background:rgba(245,158,11,0.15);color:#f59e0b">III</span>Optim</a></li>
+      <li><a href="#unit4"><span class="unit-badge" style="background:rgba(16,185,129,0.15);color:#10b981">IV</span>Viz</a></li>
+      <li><a href="#unit5"><span class="unit-badge" style="background:rgba(244,63,94,0.15);color:#f43f5e">V</span>Tools</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-tag">Complete Course Guide</div>
+  <h1>
+    <span class="line1">Data Science</span>
+    <span class="line2">& Analytics</span>
+  </h1>
+  <p class="hero-sub">A comprehensive, visual-first guide covering everything from statistical inference to optimization, data handling, and Python-powered tools.</p>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">5</div><div class="stat-label">Units</div></div>
+    <div class="stat"><div class="stat-num">40+</div><div class="stat-label">Topics</div></div>
+    <div class="stat"><div class="stat-num">30+</div><div class="stat-label">Code Examples</div></div>
+  </div>
+  <div class="hero-units">
+    <a href="#unit1" class="unit-pill" style="color:#00d4ff;border-color:rgba(0,212,255,0.3);background:rgba(0,212,255,0.05)">I · Introduction to Data Science</a>
+    <a href="#unit2" class="unit-pill" style="color:#7c3aed;border-color:rgba(124,58,237,0.3);background:rgba(124,58,237,0.05)">II · Statistical Inference</a>
+    <a href="#unit3" class="unit-pill" style="color:#f59e0b;border-color:rgba(245,158,11,0.3);background:rgba(245,158,11,0.05)">III · Optimization</a>
+    <a href="#unit4" class="unit-pill" style="color:#10b981;border-color:rgba(16,185,129,0.3);background:rgba(16,185,129,0.05)">IV · Data Handling & Viz</a>
+    <a href="#unit5" class="unit-pill" style="color:#f43f5e;border-color:rgba(244,63,94,0.3);background:rgba(244,63,94,0.05)">V · Tools & Techniques</a>
+  </div>
+</section>
+
+<!-- =============================================================== -->
+<!-- MAIN -->
+<!-- =============================================================== -->
+<main>
+
+<!-- ===== UNIT I ===== -->
+<section class="unit-section u1" id="unit1">
+  <div class="unit-header">
+    <div class="unit-num">Unit I</div>
+    <div class="unit-title-block">
+      <h2>Introduction to Data Science</h2>
+      <p>Foundations, lifecycle, structured thinking, and understanding data types</p>
+    </div>
+  </div>
+
+  <!-- TOPIC: What is Data Science -->
+  <div class="topic">
+    <div class="topic-header">
+      <div class="topic-icon" style="background:rgba(0,212,255,0.1)">🔭</div>
+      <div>
+        <h3>What is Data Science?</h3>
+        <small>BASICS & NEED</small>
+      </div>
+    </div>
+    <p>Data Science is an <strong style="color:#00d4ff">interdisciplinary field</strong> that combines statistics, mathematics, computer science, and domain knowledge to extract meaningful insights from data. Think of it as the process of turning raw, messy data into actionable decisions.</p>
+    <p>It answers questions like: "Which customers are likely to churn?", "What price maximizes our revenue?", "Is this email spam?"</p>
+
+    <div class="info-box blue">
+      <span class="info-icon">💡</span>
+      <div><strong>Simple Analogy:</strong> Data Science is like being a detective — you gather clues (data), analyze patterns (statistics & ML), and draw conclusions (insights) to solve problems.</div>
+    </div>
+
+    <div class="cards-grid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr))">
+      <div class="card-item">
+        <span class="card-emoji">📊</span>
+        <h4>Statistics</h4>
+        <p>Finding patterns, testing hypotheses, summarizing data</p>
+      </div>
+      <div class="card-item">
+        <span class="card-emoji">💻</span>
+        <h4>Computer Science</h4>
+        <p>Algorithms, data structures, programming, databases</p>
+      </div>
+      <div class="card-item">
+        <span class="card-emoji">🧠</span>
+        <h4>Domain Knowledge</h4>
+        <p>Understanding the problem context — finance, healthcare, etc.</p>
+      </div>
+      <div class="card-item">
+        <span class="card-emoji">🔢</span>
+        <h4>Mathematics</h4>
+        <p>Linear algebra, calculus, probability theory</p>
+      </div>
+    </div>
+
+    <div class="code-block">
+      <div class="code-header">
+        <div class="code-dots"><i></i><i></i><i></i></div>
+        <span>data_science_intro.py</span>
+      </div>
+      <pre><code class="language-python"># Data Science in Action: A Simple Example
+# Let's explore a dataset and extract insights
+
+import pandas as pd
+import numpy as np
+
+# Create a simple sales dataset
+data = {
+    'month': ['Jan','Feb','Mar','Apr','May','Jun'],
+    'sales': [12000, 15000, 11000, 18000, 22000, 19000],
+    'marketing_spend': [2000, 3000, 1500, 4000, 5000, 3500]
+}
+df = pd.DataFrame(data)
+
+# Step 1: Understand the data
+print("=== BASIC EXPLORATION ===")
+print(df.describe())
+
+# Step 2: Find patterns
+correlation = df['sales'].corr(df['marketing_spend'])
+print(f"\nCorrelation between Sales & Marketing: {correlation:.3f}")
+
+# Step 3: Extract insight
+best_month = df.loc[df['sales'].idxmax(), 'month']
+print(f"Best performing month: {best_month}")
+print(f"ROI estimate: {(df['sales'].sum() / df['marketing_spend'].sum()):.1f}x")
+</code></pre>
+    </div>
+
+    <div class="resources">
+      <h4>📚 Further Reading</h4>
+      <ul>
+        <li><span class="res-tag" style="background:rgba(0,212,255,0.1);color:#00d4ff">BOOK</span> <a href="https://www.oreilly.com/library/view/data-science-from/9781492041122/" target="_blank">Data Science from Scratch — Joel Grus</a></li>
+        <li><span class="res-tag" style="background:rgba(124,58,237,0.1);color:#7c3aed">COURSE</span> <a href="https://www.coursera.org/professional-certificates/ibm-data-science" target="_blank">IBM Data Science Professional Certificate (Coursera)</a></li>
+        <li><span class="res-tag" style="background:rgba(16,185,129,0.1);color:#10b981">ARTICLE</span> <a href="https://hbr.org/2012/10/data-scientist-the-sexiest-job-of-the-21st-century" target="_blank">Harvard Business Review: Data Scientist — The Sexiest Job</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- TOPIC: Applications -->
+  <div class="topic">
+    <div class="topic-header">
+      <div class="topic-icon" style="background:rgba(0,212,255,0.1)">🚀</div>
+      <div><h3>Applications of Data Science</h3><small>REAL-WORLD USE CASES</small></div>
+    </div>
+    <p>Data Science is everywhere — from the movies Netflix recommends to the fraud detection that stops unauthorized credit card transactions.</p>
+    <div class="cards-grid">
+      <div class="card-item"><span class="card-emoji">🏥</span><h4>Healthcare</h4><p>Disease prediction, medical imaging, drug discovery, patient risk scoring</p></div>
+      <div class="card-item"><span class="card-emoji">💰</span><h4>Finance</h4><p>Fraud detection, algorithmic trading, credit scoring, risk analysis</p></div>
+      <div class="card-item"><span class="card-emoji">🛒</span><h4>E-Commerce</h4><p>Product recommendations, dynamic pricing, customer churn prediction</p></div>
+      <div class="card-item"><span class="card-emoji">🚗</span><h4>Autonomous Vehicles</h4><p>Object detection, path planning, real-time decision making</p></div>
+      <div class="card-item"><span class="card-emoji">🎬</span><h4>Entertainment</h4><p>Content recommendation, viewer analytics, A/B testing</p></div>
+      <div class="card-item"><span class="card-emoji">🌾</span><h4>Agriculture</h4><p>Crop yield prediction, weather analysis, precision farming</p></div>
+    </div>
+  </div>
+
+  <!-- TOPIC: Data Explosion -->
+  <div class="topic">
+    <div class="topic-header">
+      <div class="topic-icon" style="background:rgba(0,212,255,0.1)">💥</div>
+      <div><h3>The Data Explosion</h3><small>BIG DATA ERA</small></div>
+    </div>
+    <p>We generate <strong style="color:#00d4ff">2.5 quintillion bytes</strong> of data every single day. This data explosion is driven by smartphones, IoT devices, social media, e-commerce, and sensors everywhere.</p>
+    
+    <div class="visual-box">
+      <h4>📈 DATA GROWTH VISUALIZATION</h4>
+      <canvas id="dataGrowthChart" style="max-height:220px"></canvas>
+    </div>
+
+    <p>The <strong>3 Vs of Big Data</strong> describe why handling this is challenging:</p>
+    <div class="cards-grid" style="grid-template-columns:repeat(3,1fr)">
+      <div class="card-item" style="border-top:3px solid #00d4ff">
+        <h4 style="color:#00d4ff">🔢 Volume</h4>
+        <p>Terabytes to petabytes of data generated constantly</p>
+      </div>
+      <div class="card-item" style="border-top:3px solid #7c3aed">
+        <h4 style="color:#7c3aed">⚡ Velocity</h4>
+        <p>Real-time streaming data from sensors, social media</p>
+      </div>
+      <div class="card-item" style="border-top:3px solid #f59e0b">
+        <h4 style="color:#f59e0b">🌀 Variety</h4>
+        <p>Text, images, video, audio, structured, semi-structured</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOPIC: Data Science Lifecycle -->
+  <div class="topic">
+    <div class="topic-header">
+      <div class="topic-icon" style="background:rgba(0,212,255,0.1)">🔄</div>
+      <div><h3>Data Analytics Lifecycle</h3><small>FROM PROBLEM TO INSIGHT</small></div>
+    </div>
+    <p>The lifecycle defines a structured way to approach data science problems. It's not linear — you often go back and forth between stages.</p>
+    
+    <div class="lifecycle">
+      <div class="lc-step" style="background:rgba(0,212,255,0.06)">
+        <span class="lc-icon">❓</span>
+        <div class="lc-label" style="color:#00d4ff">Problem Definition</div>
+      </div>
+      <div class="lc-step" style="background:rgba(124,58,237,0.06)">
+        <span class="lc-icon">🗄️</span>
+        <div class="lc-label" style="color:#7c3aed">Data Collection</div>
+      </div>
+      <div class="lc-step" style="background:rgba(245,158,11,0.06)">
+        <span class="lc-icon">🧹</span>
+        <div class="lc-label" style="color:#f59e0b">Data Cleaning</div>
+      </div>
+      <div class="lc-step" style="background:rgba(16,185,129,0.06)">
+        <span class="lc-icon">🔍</span>
+        <div class="lc-label" style="color:#10b981">EDA & Analysis</div>
+      </div>
+      <div class="lc-step" style="background:rgba(244,63,94,0.06)">
+        <span class="lc-icon">🤖</span>
+        <div class="lc-label" style="color:#f43f5e">Modeling</div>
+      </div>
+      <div class="lc-step" style="background:rgba(251,191,36,0.06)">
+        <span class="lc-icon">🚢</span>
+        <div class="lc-label" style="color:#fbbf24">Deployment</div>
+      </div>
+    </div>
+
+    <div class="code-block">
+      <div class="code-header">
+        <div class="code-dots"><i></i><i></i><i></i></div>
+        <span>lifecycle_demo.py</span>
+      </div>
+      <pre><code class="language-python"># Data Science Lifecycle — Step by Step Demo
+
+import pandas as pd
+import numpy as np
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_squared_error, r2_score
+
+# ── STEP 1: Problem Definition ──────────────────────────────────
+# Q: Can we predict house prices based on features?
+
+# ── STEP 2: Data Collection ──────────────────────────────────────
+np.random.seed(42)
+n = 200
+data = {
+    'area_sqft': np.random.randint(600, 3500, n),
+    'bedrooms': np.random.randint(1, 6, n),
+    'age_years': np.random.randint(0, 50, n),
+    'distance_km': np.random.uniform(1, 30, n)
+}
+df = pd.DataFrame(data)
+df['price'] = (df['area_sqft'] * 150 + df['bedrooms'] * 50000
+               - df['age_years'] * 2000 - df['distance_km'] * 3000
+               + np.random.normal(0, 20000, n))
+
+# ── STEP 3: Data Cleaning ────────────────────────────────────────
+print(f"Missing values: {df.isnull().sum().sum()}")
+print(f"Dataset shape: {df.shape}")
+
+# ── STEP 4: EDA ──────────────────────────────────────────────────
+print("\n=== Correlation with Price ===")
+print(df.corr()['price'].sort_values(ascending=False))
+
+# ── STEP 5: Modeling ─────────────────────────────────────────────
+X = df.drop('price', axis=1)
+y = df['price']
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+model = LinearRegression()
+model.fit(X_train, y_train)
+y_pred = model.predict(X_test)
+
+# ── STEP 6: Evaluation ───────────────────────────────────────────
+print(f"\nR² Score: {r2_score(y_test, y_pred):.4f}")
+print(f"RMSE: ₹{np.sqrt(mean_squared_error(y_test, y_pred)):,.0f}")
+print("\n✅ Model ready for deployment!")
+</code></pre>
+    </div>
+  </div>
+
+  <!-- TOPIC: Structured vs Unstructured -->
+  <div class="topic">
+    <div class="topic-header">
+      <div class="topic-icon" style="background:rgba(0,212,255,0.1)">📋</div>
+      <div><h3>Structured vs Unstructured Data</h3><small>DATA TYPES</small></div>
+    </div>
+    <p>Not all data is created equal. Understanding data types is fundamental to choosing the right analysis approach.</p>
+    
+    <table class="comp-table">
+      <tr><th>Aspect</th><th>Structured Data</th><th>Unstructured Data</th><th>Semi-Structured</th></tr>
+      <tr><td>Format</td><td>Rows & Columns (tabular)</td><td>No predefined schema</td><td>Partially organized</td></tr>
+      <tr><td>Examples</td><td>SQL databases, Excel sheets</td><td>Images, audio, text, video</td><td>JSON, XML, emails</td></tr>
+      <tr><td>Tools</td><td>SQL, Pandas, Excel</td><td>NLP, Computer Vision, DL</td><td>NoSQL, Spark</td></tr>
+      <tr><td>% of World Data</td><td>~20%</td><td>~80%</td><td>Mixed</td></tr>
+      <tr><td>Analysis Ease</td><td>✅ Easy</td><td>⚠️ Complex</td><td>Moderate</td></tr>
+    </table>
+
+    <div class="info-box amber">
+      <span class="info-icon">🔥</span>
+      <div><strong>Key Insight:</strong> 80% of the world's data is unstructured. This is why NLP and Computer Vision have become so important — they unlock insights from previously unusable data.</div>
+    </div>
+
+    <div class="resources">
+      <h4>📚 Further Reading</h4>
+      <ul>
+        <li><span class="res-tag" style="background:rgba(16,185,129,0.1);color:#10b981">GUIDE</span> <a href="https://pandas.pydata.org/docs/getting_started/intro_tutorials/" target="_blank">Pandas Getting Started Tutorials</a></li>
+        <li><span class="res-tag" style="background:rgba(0,212,255,0.1);color:#00d4ff">VIDEO</span> <a href="https://www.youtube.com/watch?v=ua-CiDNNj30" target="_blank">Python for Data Science Full Course (FreeCodeCamp)</a></li>
+        <li><span class="res-tag" style="background:rgba(124,58,237,0.1);color:#7c3aed">BOOK</span> <a href="https://www.amazon.com/Storytelling-Data-Visualization-Business-Professionals/dp/1119002257" target="_blank">Storytelling with Data — Cole Nussbaumer Knaflic</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== UNIT II ===== -->
+<section class="unit-section u2" id="unit2">
+  <div class="unit-header">
+    <div class="unit-num">Unit II</div>
+    <div class="unit-title-block">
+      <h2>Statistical Inference</h2>
+      <p>Descriptive stats, distributions, hypothesis testing, and Bayesian reasoning</p>
+    </div>
+  </div>
+
+  <!-- TOPIC: Descriptive Statistics -->
+  <div class="topic">
+    <div class="topic-header">
+      <div class="topic-icon" style="background:rgba(124,58,237,0.1)">📊</div>
+      <div><h3>Descriptive Statistics</h3><small>SUMMARIZING DATA</small></div>
+    </div>
+    <p>Descriptive statistics summarize and describe the main features of a dataset. They are the first thing you compute when you get new data — before any modeling or machine learning.</p>
+
+    <div class="cards-grid">
+      <div class="card-item">
+        <span class="card-emoji">📍</span>
+        <h4>Measures of Center</h4>
+        <p><strong>Mean</strong> — average value<br><strong>Median</strong> — middle value<br><strong>Mode</strong> — most frequent</p>
+      </div>
+      <div class="card-item">
+        <span class="card-emoji">📏</span>
+        <h4>Measures of Spread</h4>
+        <p><strong>Variance</strong> — avg squared deviation<br><strong>Std Dev</strong> — sqrt of variance<br><strong>IQR</strong> — Q3 minus Q1</p>
+      </div>
+      <div class="card-item">
+        <span class="card-emoji">↔️</span>
+        <h4>Shape</h4>
+        <p><strong>Skewness</strong> — asymmetry<br><strong>Kurtosis</strong> — tail heaviness<br><strong>Range</strong> — max minus min</p>
+      </div>
+    </div>
+
+    <div class="formula-box">
+      <div class="formula-label">Mean, Variance & Standard Deviation</div>
+      \[\bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i \qquad \sigma^2 = \frac{1}{n}\sum_{i=1}^{n}(x_i - \bar{x})^2 \qquad \sigma = \sqrt{\sigma^2}\]
+    </div>
+
+    <div class="code-block">
+      <div class="code-header">
+        <div class="code-dots"><i></i><i></i><i></i></div>
+        <span>descriptive_stats.py</span>
+      </div>
+      <pre><code class="language-python">import numpy as np
+import pandas as pd
+from scipy import stats
+
+# Sample dataset: exam scores
+scores = [72, 85, 91, 68, 79, 88, 95, 72, 63, 81, 77, 90, 85, 72, 96]
+
+# ── Measures of Center ───────────────────────────────────────────
+print("=== MEASURES OF CENTER ===")
+print(f"Mean   : {np.mean(scores):.2f}")
+print(f"Median : {np.median(scores):.2f}")
+print(f"Mode   : {stats.mode(scores, keepdims=True).mode[0]}")
+
+# ── Measures of Spread ───────────────────────────────────────────
+print("\n=== MEASURES OF SPREAD ===")
+print(f"Variance     : {np.var(scores, ddof=1):.2f}")
+print(f"Std Deviation: {np.std(scores, ddof=1):.2f}")
+print(f"Range        : {max(scores) - min(scores)}")
+print(f"IQR          : {np.percentile(scores, 75) - np.percentile(scores, 25)}")
+
+# ── Shape ────────────────────────────────────────────────────────
+print("\n=== SHAPE ===")
+print(f"Skewness : {stats.skew(scores):.4f}")
+print(f"Kurtosis : {stats.kurtosis(scores):.4f}")
+
+# ── Pandas describe() — does it all at once ───────────────────────
+print("\n=== PANDAS DESCRIBE ===")
+s = pd.Series(scores, name='exam_scores')
+print(s.describe().round(2))
+</code></pre>
+    </div>
+  </div>
+
+  <!-- TOPIC: Outlier Analysis -->
+  <div class="topic">
+    <div class="topic-header">
+      <div class="topic-icon" style="background:rgba(124,58,237,0.1)">🎯</div>
+      <div><h3>Outlier Analysis</h3><small>DETECTING ANOMALIES</small></div>
+    </div>
+    <p>Outliers are data points that are significantly different from others. They can be errors in data collection, or genuinely interesting observations (e.g., a fraudulent transaction).</p>
+
+    <div class="formula-box">
+      <div class="formula-label">IQR Method & Z-Score Method</div>
+      \[\text{Outlier if } x < Q_1 - 1.5 \times IQR \text{ or } x > Q_3 + 1.5 \times IQR\]
+      \[Z = \frac{x - \mu}{\sigma} \quad \text{(outlier if } |Z| > 3\text{)}\]
+    </div>
+
+    <div class="code-block">
+      <div class="code-header">
+        <div class="code-dots"><i></i><i></i><i></i></div>
+        <span>outlier_detection.py</span>
+      </div>
+      <pre><code class="language-python">import numpy as np
+from scipy import stats
+
+data = [12, 15, 14, 10, 13, 11, 200, 12, 14, 13, 11, 15, -50, 14, 12]
+
+# Method 1: IQR Method
+Q1 = np.percentile(data, 25)
+Q3 = np.percentile(data, 75)
+IQR = Q3 - Q1
+lower_fence = Q1 - 1.5 * IQR
+upper_fence = Q3 + 1.5 * IQR
+
+iqr_outliers = [x for x in data if x < lower_fence or x > upper_fence]
+print(f"IQR Method — Outliers: {iqr_outliers}")
+print(f"  Lower fence: {lower_fence}, Upper fence: {upper_fence}")
+
+# Method 2: Z-Score Method
+z_scores = np.abs(stats.zscore(data))
+z_outliers = [data[i] for i, z in enumerate(z_scores) if z > 3]
+print(f"\nZ-Score Method (|Z|>3) — Outliers: {z_outliers}")
+
+# Method 3: Modified Z-Score (robust to outliers themselves)
+median = np.median(data)
+mad = np.median(np.abs(data - median))
+modified_z = 0.6745 * (data - median) / mad
+mz_outliers = [data[i] for i, z in enumerate(modified_z) if abs(z) > 3.5]
+print(f"Modified Z-Score — Outliers: {mz_outliers}")
+</code></pre>
+    </div>
+
+    <div class="info-box purple">
+      <span class="info-icon">⚠️</span>
+      <div><strong>When to remove vs keep:</strong> Remove outliers if they are data entry errors. Keep them if they represent real phenomena — like fraud, disease outbreaks, or breakthrough experiments.</div>
+    </div>
+  </div>
+
+  <!-- TOPIC: Distributions -->
+  <div class="topic">
+    <div class="topic-header">
+      <div class="topic-icon" style="background:rgba(124,58,237,0.1)">📈</div>
+      <div><h3>Statistical Distributions & Plots</h3><small>UNDERSTANDING DATA SHAPE</small></div>
+    </div>
+    <p>A distribution describes how data is spread. The most important distributions in data science are:</p>
+
+    <div class="visual-box">
+      <h4>📉 COMMON DISTRIBUTIONS</h4>
+      <canvas id="distributionChart" style="max-height:220px"></canvas>
+    </div>
+
+    <div class="cards-grid">
+      <div class="card-item" style="border-left:3px solid #00d4ff">
+        <h4>Normal Distribution</h4>
+        <p>Bell-shaped, symmetric. Mean = Median = Mode. Found in: heights, test scores, measurement errors.</p>
+      </div>
+      <div class="card-item" style="border-left:3px solid #7c3aed">
+        <h4>Binomial</h4>
+        <p>Counts successes in n trials with probability p. Example: How many heads in 10 coin flips?</p>
+      </div>
+      <div class="card-item" style="border-left:3px solid #f59e0b">
+        <h4>Poisson</h4>
+        <p>Events in a fixed interval. Example: Number of customers arriving per hour.</p>
+      </div>
+      <div class="card-item" style="border-left:3px solid #10b981">
+        <h4>Uniform</h4>
+        <p>All outcomes equally likely. Example: Rolling a fair die.</p>
+      </div>
+    </div>
+
+    <div class="formula-box">
+      <div class="formula-label">Normal Distribution PDF</div>
+      \[f(x) = \frac{1}{\sigma\sqrt{2\pi}} \exp\!\left(-\frac{(x-\mu)^2}{2\sigma^2}\right)\]
+    </div>
+
+    <div class="code-block">
+      <div class="code-header">
+        <div class="code-dots"><i></i><i></i><i></i></div>
+        <span>distributions.py</span>
+      </div>
+      <pre><code class="language-python">import numpy as np
+from scipy import stats
+
+# Normal Distribution
+mu, sigma = 170, 10   # mean height = 170cm, std = 10
+x = np.linspace(140, 200, 100)
+pdf = stats.norm.pdf(x, mu, sigma)
+
+# Key properties
+print(f"68-95-99.7 Rule:")
+print(f"  Within 1σ: {stats.norm.cdf(mu+sigma, mu, sigma) - stats.norm.cdf(mu-sigma, mu, sigma):.1%}")
+print(f"  Within 2σ: {stats.norm.cdf(mu+2*sigma, mu, sigma) - stats.norm.cdf(mu-2*sigma, mu, sigma):.1%}")
+print(f"  Within 3σ: {stats.norm.cdf(mu+3*sigma, mu, sigma) - stats.norm.cdf(mu-3*sigma, mu, sigma):.1%}")
+
+# Binomial Distribution
+n, p = 10, 0.5  # 10 coin flips, P(heads) = 0.5
+binom = stats.binom(n, p)
+print(f"\nBinomial (n=10, p=0.5):")
+print(f"  P(exactly 5 heads): {binom.pmf(5):.4f}")
+print(f"  P(at least 7 heads): {1 - binom.cdf(6):.4f}")
+
+# Poisson Distribution (avg 3 customers/hour)
+poisson = stats.poisson(mu=3)
+print(f"\nPoisson (λ=3):")
+print(f"  P(exactly 3 arrivals): {poisson.pmf(3):.4f}")
+print(f"  P(more than 5 arrivals): {1 - poisson.cdf(5):.4f}")
+</code></pre>
+    </div>
+  </div>
+
+  <!-- TOPIC: Hypothesis Testing -->
+  <div class="topic">
+    <div class="topic-header">
+      <div class="topic-icon" style="background:rgba(124,58,237,0.1)">🧪</div>
+      <div><h3>Hypothesis Testing</h3><small>STATISTICAL DECISION MAKING</small></div>
+    </div>
+    <p>Hypothesis testing is a framework for making decisions based on data. You start with an assumption (null hypothesis) and use statistics to either reject it or fail to reject it.</p>
+
+    <div class="flow">
+      <div class="flow-step"><div class="step-num">Step 1</div><div class="step-label">State H₀ & H₁</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><div class="step-num">Step 2</div><div class="step-label">Choose α (0.05)</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><div class="step-num">Step 3</div><div class="step-label">Compute Test Stat</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><div class="step-num">Step 4</div><div class="step-label">Find p-value</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><div class="step-num">Step 5</div><div class="step-label">Decision</div></div>
+    </div>
+
+    <div class="formula-box">
+      <div class="formula-label">One-Sample t-Test Statistic</div>
+      \[t = \frac{\bar{x} - \mu_0}{s / \sqrt{n}} \quad \text{where } s = \text{sample std dev, } n = \text{sample size}\]
+    </div>
+
+    <div class="code-block">
+      <div class="code-header">
+        <div class="code-dots"><i></i><i></i><i></i></div>
+        <span>hypothesis_testing.py</span>
+      </div>
+      <pre><code class="language-python">import numpy as np
+from scipy import stats
+
+# ── One-Sample t-Test ────────────────────────────────────────────
+# Claim: Average delivery time is 30 mins. We sampled 25 deliveries.
+print("=" * 50)
+print("ONE-SAMPLE t-TEST")
+print("=" * 50)
+deliveries = [28, 32, 31, 29, 35, 27, 30, 33, 28, 31,
+              29, 34, 26, 32, 30, 28, 33, 31, 27, 35,
+              29, 30, 32, 28, 31]
+mu_0 = 30  # claimed mean
+t_stat, p_value = stats.ttest_1samp(deliveries, mu_0)
+print(f"Sample mean: {np.mean(deliveries):.2f} mins")
+print(f"t-statistic: {t_stat:.4f}")
+print(f"p-value    : {p_value:.4f}")
+print(f"Decision   : {'Reject H₀ ✗' if p_value < 0.05 else 'Fail to Reject H₀ ✓'}")
+
+# ── Two-Sample t-Test ────────────────────────────────────────────
+print("\n" + "=" * 50)
+print("TWO-SAMPLE t-TEST (A/B Test)")
+print("=" * 50)
+group_A = np.random.normal(50, 8, 30)  # Control group
+group_B = np.random.normal(54, 8, 30)  # Treatment group
+t2, p2 = stats.ttest_ind(group_A, group_B)
+print(f"Group A mean: {group_A.mean():.2f}")
+print(f"Group B mean: {group_B.mean():.2f}")
+print(f"t-statistic : {t2:.4f}")
+print(f"p-value     : {p2:.4f}")
+print(f"Decision    : {'Groups are significantly different! ✓' if p2 < 0.05 else 'No significant difference.'}")
+
+# ── Chi-Square Test ──────────────────────────────────────────────
+print("\n" + "=" * 50)
+print("CHI-SQUARE TEST (Independence)")
+print("=" * 50)
+# Is purchase behavior independent of gender?
+observed = np.array([[30, 20], [15, 35]])  # [[M-buy, M-nobuy],[F-buy, F-nobuy]]
+chi2, p_chi, dof, expected = stats.chi2_contingency(observed)
+print(f"Chi-Square: {chi2:.4f}")
+print(f"p-value   : {p_chi:.4f}")
+print(f"Decision  : {'Dependent (reject H₀) ✓' if p_chi < 0.05 else 'Independent (fail to reject H₀)'}")
+</code></pre>
+    </div>
+
+    <div class="info-box green">
+      <span class="info-icon">🎯</span>
+      <div><strong>p-value intuition:</strong> If p &lt; 0.05, there's less than 5% probability your results happened by random chance. It's strong evidence against the null hypothesis. Think of it as: small p-value = surprising result = reject H₀.</div>
+    </div>
+  </div>
+
+  <!-- TOPIC: Pearson Correlation -->
+  <div class="topic">
+    <div class="topic-header">
+      <div class="topic-icon" style="background:rgba(124,58,237,0.1)">🔗</div>
+      <div><h3>Pearson Correlation</h3><small>MEASURING RELATIONSHIPS</small></div>
+    </div>
+    <p>Pearson's r measures the <strong>linear relationship</strong> between two continuous variables. It ranges from -1 (perfect negative) to +1 (perfect positive).</p>
+
+    <div class="formula-box">
+      <div class="formula-label">Pearson Correlation Coefficient</div>
+      \[r = \frac{\sum_{i=1}^{n}(x_i - \bar{x})(y_i - \bar{y})}{\sqrt{\sum(x_i-\bar{x})^2 \cdot \sum(y_i-\bar{y})^2}}\]
+    </div>
+
+    <div class="visual-box">
+      <h4>📊 CORRELATION MATRIX VISUALIZATION</h4>
+      <canvas id="corrChart" style="max-height:200px"></canvas>
+    </div>
+
+    <div class="code-block">
+      <div class="code-header">
+        <div class="code-dots"><i></i><i></i><i></i></div>
+        <span>correlation.py</span>
+      </div>
+      <pre><code class="language-python">import numpy as np
+import pandas as pd
+from scipy import stats
+
+# Create dataset
+np.random.seed(0)
+n = 100
+study_hours = np.random.uniform(1, 8, n)
+exam_score = 50 + 6 * study_hours + np.random.normal(0, 5, n)
+sleep_hours = np.random.uniform(4, 10, n)
+
+df = pd.DataFrame({
+    'study_hours': study_hours,
+    'exam_score': exam_score,
+    'sleep_hours': sleep_hours
+})
+
+# Pearson correlation
+r, p = stats.pearsonr(study_hours, exam_score)
+print(f"Pearson r (study vs score): {r:.4f}, p={p:.4f}")
+
+# Interpretation guide
+def interpret_r(r):
+    r = abs(r)
+    if r >= 0.9: return "Very Strong"
+    elif r >= 0.7: return "Strong"
+    elif r >= 0.5: return "Moderate"
+    elif r >= 0.3: return "Weak"
+    else: return "Very Weak / None"
+
+print(f"Relationship strength: {interpret_r(r)}")
+
+# Full correlation matrix
+print("\n=== CORRELATION MATRIX ===")
+print(df.corr().round(3))
+
+# Spearman for non-linear relationships
+rs, ps = stats.spearmanr(study_hours, exam_score)
+print(f"\nSpearman ρ: {rs:.4f} (use when relationship is monotonic but not linear)")
+</code></pre>
+    </div>
+
+    <div class="resources">
+      <h4>📚 Further Reading</h4>
+      <ul>
+        <li><span class="res-tag" style="background:rgba(124,58,237,0.1);color:#7c3aed">TEXTBOOK</span> <a href="https://www.statlearning.com/" target="_blank">Introduction to Statistical Learning (Free PDF)</a></li>
+        <li><span class="res-tag" style="background:rgba(0,212,255,0.1);color:#00d4ff">INTERACTIVE</span> <a href="https://seeing-theory.brown.edu/" target="_blank">Seeing Theory — Visual Probability & Statistics</a></li>
+        <li><span class="res-tag" style="background:rgba(16,185,129,0.1);color:#10b981">DOCS</span> <a href="https://docs.scipy.org/doc/scipy/reference/stats.html" target="_blank">SciPy Stats Documentation</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- TOPIC: Dimensionality Reduction -->
+  <div class="topic">
+    <div class="topic-header">
+      <div class="topic-icon" style="background:rgba(124,58,237,0.1)">🗜️</div>
+      <div><h3>Dimensionality Reduction</h3><small>PCA & BEYOND</small></div>
+    </div>
+    <p>High-dimensional data is hard to visualize and computationally expensive. Dimensionality reduction compresses features while preserving maximum information.</p>
+
+    <div class="cards-grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+      <div class="card-item">
+        <span class="card-emoji">📦</span>
+        <h4>PCA</h4>
+        <p>Principal Component Analysis — finds orthogonal directions of maximum variance</p>
+      </div>
+      <div class="card-item">
+        <span class="card-emoji">🗺️</span>
+        <h4>t-SNE</h4>
+        <p>t-distributed Stochastic Neighbor Embedding — great for visualization in 2D/3D</p>
+      </div>
+      <div class="card-item">
+        <span class="card-emoji">🌀</span>
+        <h4>UMAP</h4>
+        <p>Uniform Manifold Approximation — faster than t-SNE, preserves global structure</p>
+      </div>
+      <div class="card-item">
+        <span class="card-emoji">✂️</span>
+        <h4>LDA</h4>
+        <p>Linear Discriminant Analysis — supervised, maximizes class separability</p>
+      </div>
+    </div>
+
+    <div class="code-block">
+      <div class="code-header">
+        <div class="code-dots"><i></i><i></i><i></i></div>
+        <span>pca_example.py</span>
+      </div>
+      <pre><code class="language-python">from sklearn.decomposition import PCA
+from sklearn.datasets import load_iris
+from sklearn.preprocessing import StandardScaler
+import numpy as np
+
+# Load Iris dataset (4 features → 2 components)
+iris = load_iris()
+X = iris.data
+y = iris.target
+
+# Step 1: Standardize (CRUCIAL for PCA!)
+scaler = StandardScaler()
+X_scaled = scaler.fit_transform(X)
+
+# Step 2: Apply PCA
+pca = PCA()
+X_pca = pca.fit_transform(X_scaled)
+
+# Step 3: Analyze explained variance
+explained_var = pca.explained_variance_ratio_
+cumulative = np.cumsum(explained_var)
+
+print("=== PCA RESULTS ===")
+print(f"{'Component':<12} {'Variance %':<15} {'Cumulative %'}")
+for i, (var, cum) in enumerate(zip(explained_var, cumulative)):
+    print(f"PC{i+1:<11} {var*100:<15.2f} {cum*100:.2f}%")
+
+# Step 4: Reduce to 2D (keeps 95%+ variance)
+pca_2d = PCA(n_components=2)
+X_2d = pca_2d.fit_transform(X_scaled)
+print(f"\nReduced from {X.shape[1]} features → 2 components")
+print(f"Variance retained: {pca_2d.explained_variance_ratio_.sum()*100:.1f}%")
+</code></pre>
+    </div>
+  </div>
+
+  <!-- TOPIC: Bayesian Statistics -->
+  <div class="topic">
+    <div class="topic-header">
+      <div class="topic-icon" style="background:rgba(124,58,237,0.1)">🎲</div>
+      <div><h3>Bayesian Statistics</h3><small>UPDATING BELIEFS WITH EVIDENCE</small></div>
+    </div>
+    <p>Bayesian statistics updates our belief (prior) with new evidence to get an updated belief (posterior). It's how humans naturally reason about uncertainty.</p>
+
+    <div class="formula-box">
+      <div class="formula-label">Bayes' Theorem</div>
+      \[P(A|B) = \frac{P(B|A) \cdot P(A)}{P(B)}\]
+      \[\underbrace{P(A|B)}_{\text{Posterior}} = \frac{\underbrace{P(B|A)}_{\text{Likelihood}} \cdot \underbrace{P(A)}_{\text{Prior}}}{\underbrace{P(B)}_{\text{Evidence}}}\]
+    </div>
+
+    <div class="info-box blue">
+      <span class="info-icon">💡</span>
+      <div><strong>Medical Test Example:</strong> A disease affects 1% of the population. A test is 99% accurate. If you test positive, what's the actual probability you have the disease? (Answer: only ~50%!) Bayesian reasoning reveals this surprising result by incorporating the low prior probability.</div>
+    </div>
+
+    <div class="code-block">
+      <div class="code-header">
+        <div class="code-dots"><i></i><i></i><i></i></div>
+        <span>bayes_theorem.py</span>
+      </div>
+      <pre><code class="language-python"># Bayesian reasoning: Medical Test Example
+
+def bayes(prior, sensitivity, specificity):
+    """
+    prior       : P(Disease) — how common is the disease?
+    sensitivity : P(Positive | Disease) — true positive rate
+    specificity : P(Negative | No Disease) — true negative rate
+    """
+    P_disease = prior
+    P_no_disease = 1 - prior
+    P_pos_given_disease = sensitivity
+    P_pos_given_no_disease = 1 - specificity
+    
+    # Total probability of testing positive
+    P_positive = (P_pos_given_disease * P_disease + 
+                  P_pos_given_no_disease * P_no_disease)
+    
+    # Bayes' theorem: P(Disease | Positive)
+    posterior = (P_pos_given_disease * P_disease) / P_positive
+    return posterior
+
+# Scenario 1: Rare disease (1% prevalence), 99% accurate test
+prob = bayes(prior=0.01, sensitivity=0.99, specificity=0.99)
+print(f"Rare disease (1% prevalence):")
+print(f"  P(Disease | Positive test) = {prob:.1%}")
+print(f"  ⚠️  Despite 99% accurate test, only {prob:.1%} chance!")
+
+# Scenario 2: Common disease (10% prevalence)
+prob2 = bayes(prior=0.10, sensitivity=0.99, specificity=0.99)
+print(f"\nCommon disease (10% prevalence):")
+print(f"  P(Disease | Positive test) = {prob2:.1%}")
+
+# Bayesian updating: Sequential updates
+print("\n=== SEQUENTIAL BAYESIAN UPDATING ===")
+prior = 0.01
+print(f"Initial prior: {prior:.2%}")
+for i, result in enumerate(['Positive', 'Positive', 'Positive']):
+    posterior = bayes(prior, 0.99, 0.99)
+    print(f"After test {i+1} ({result}): {posterior:.2%}")
+    prior = posterior  # Update prior with posterior
+</code></pre>
+    </div>
+  </div>
+</section>
+
+<!-- ===== UNIT III ===== -->
+<section class="unit-section u3" id="unit3">
+  <div class="unit-header">
+    <div class="unit-num">Unit III</div>
+    <div class="unit-title-block">
+      <h2>Optimization</h2>
+      <p>Finding the best solution — unconstrained, constrained, and gradient methods</p>
+    </div>
+  </div>
+
+  <!-- TOPIC: Intro to Optimization -->
+  <div class="topic">
+    <div class="topic-header">
+      <div class="topic-icon" style="background:rgba(245,158,11,0.1)">⚡</div>
+      <div><h3>Unconstrained Optimization</h3><small>MINIMA & MAXIMA</small></div>
+    </div>
+    <p>Optimization is the process of finding the best value of a function. In machine learning, we almost always want to <strong>minimize</strong> a loss function — finding the model parameters that produce the smallest error.</p>
+
+    <div class="info-box amber">
+      <span class="info-icon">🏔️</span>
+      <div><strong>Mountain Analogy:</strong> Imagine you're blindfolded on a hilly landscape and want to reach the valley (minimum). Optimization algorithms are your strategy: gradient descent is like "feel the slope and walk downhill."</div>
+    </div>
+
+    <div class="formula-box">
+      <div class="formula-label">Necessary & Sufficient Conditions for Optima</div>
+      \[\text{Necessary (1st order): } \nabla f(x^*) = 0\]
+      \[\text{Sufficient (2nd order): } \nabla^2 f(x^*) \succ 0 \text{ (positive definite)} \Rightarrow \text{local min}\]
+    </div>
+
+    <div class="code-block">
+      <div class="code-header">
+        <div class="code-dots"><i></i><i></i><i></i></div>
+        <span>optimization_basics.py</span>
+      </div>
+      <pre><code class="language-python">import numpy as np
+from scipy.optimize import minimize
+
+# ── Simple function optimization: f(x) = x² + 5x + 4 ────────────
+# Analytical minimum: x* = -5/2 = -2.5
+def f(x): return x**2 + 5*x + 4
+def grad_f(x): return 2*x + 5  # derivative
+
+# Scipy optimization
+result = minimize(f, x0=0, method='BFGS', jac=grad_f)
+print(f"f(x) = x² + 5x + 4")
+print(f"Optimal x*  = {result.x[0]:.4f}")
+print(f"Minimum f*  = {result.fun:.4f}")
+print(f"Gradient at x* = {grad_f(result.x[0]):.6f} (≈ 0)")
+
+# ── Multivariate: Rosenbrock function (famous test function) ──────
+# f(x,y) = (1-x)² + 100(y-x²)²
+def rosenbrock(xy):
+    x, y = xy
+    return (1 - x)**2 + 100 * (y - x**2)**2
+
+result2 = minimize(rosenbrock, x0=[-1.5, 1], method='BFGS')
+print(f"\nRosenbrock Function:")
+print(f"Global minimum at (1, 1): {rosenbrock([1,1])}")
+print(f"Found minimum at: ({result2.x[0]:.4f}, {result2.x[1]:.4f})")
+print(f"Function value: {result2.fun:.8f}")
+</code></pre>
+    </div>
+  </div>
+
+  <!-- TOPIC: Gradient Descent -->
+  <div class="topic">
+    <div class="topic-header">
+      <div class="topic-icon" style="background:rgba(245,158,11,0.1)">📉</div>
+      <div><h3>Gradient Descent</h3><small>THE HEART OF MACHINE LEARNING</small></div>
+    </div>
+    <p>Gradient descent is the most important optimization algorithm in ML. It iteratively moves in the direction of the negative gradient (steepest descent) to minimize the loss function.</p>
+
+    <div class="formula-box">
+      <div class="formula-label">Gradient Descent Update Rule</div>
+      \[\theta_{t+1} = \theta_t - \alpha \cdot \nabla_\theta J(\theta)\]
+      <div style="font-size:0.8rem;color:var(--muted);margin-top:0.75rem">where α = learning rate, J = cost function, ∇J = gradient</div>
+    </div>
+
+    <div class="visual-box">
+      <h4>📊 GRADIENT DESCENT CONVERGENCE</h4>
+      <canvas id="gdChart" style="max-height:220px"></canvas>
+    </div>
+
+    <div class="code-block">
+      <div class="code-header">
+        <div class="code-dots"><i></i><i></i><i></i></div>
+        <span>gradient_descent.py</span>
+      </div>
+      <pre><code class="language-python">import numpy as np
+
+# ── Implementing Gradient Descent from Scratch ───────────────────
+def gradient_descent_linear_regression(X, y, lr=0.01, epochs=1000):
+    """Minimize MSE: J(m,b) = (1/n)Σ(y - (mx+b))²"""
+    n = len(X)
+    m, b = 0, 0  # initialize parameters
+    history = []
+    
+    for epoch in range(epochs):
+        # Predictions
+        y_pred = m * X + b
+        
+        # Cost (MSE)
+        cost = np.mean((y - y_pred) ** 2)
+        history.append(cost)
+        
+        # Gradients
+        dm = (-2/n) * np.sum(X * (y - y_pred))
+        db = (-2/n) * np.sum(y - y_pred)
+        
+        # Update parameters
+        m -= lr * dm
+        b -= lr * db
+        
+        if epoch % 200 == 0:
+            print(f"Epoch {epoch:4d}: Cost={cost:.4f}, m={m:.4f}, b={b:.4f}")
+    
+    return m, b, history
+
+# Generate data: y = 3x + 5 + noise
+np.random.seed(42)
+X = np.linspace(0, 10, 100)
+y = 3 * X + 5 + np.random.normal(0, 2, 100)
+
+# Run gradient descent
+m_final, b_final, history = gradient_descent_linear_regression(X, y, lr=0.005)
+print(f"\n✅ Final: m={m_final:.4f} (true=3), b={b_final:.4f} (true=5)")
+
+# ── Types of Gradient Descent ────────────────────────────────────
+print("\n=== VARIANTS ===")
+print("Batch GD      : Uses ALL data per update. Slow but stable.")
+print("Stochastic GD : Uses ONE sample per update. Fast but noisy.")
+print("Mini-Batch GD : Uses small batches (32-256). Best of both!")
+
+# ── Learning Rate Impact ─────────────────────────────────────────
+for lr in [0.1, 0.01, 0.001]:
+    _, _, hist = gradient_descent_linear_regression(X, y, lr=lr, epochs=100)
+    print(f"lr={lr}: Final cost after 100 epochs = {hist[-1]:.4f}")
+</code></pre>
+    </div>
+
+    <div class="cards-grid" style="grid-template-columns:repeat(3,1fr)">
+      <div class="card-item" style="border-top:3px solid #f59e0b">
+        <h4>Too High LR ⚡</h4>
+        <p>Overshoots the minimum. Diverges. Cost increases instead of decreasing.</p>
+      </div>
+      <div class="card-item" style="border-top:3px solid #10b981">
+        <h4>Just Right LR ✅</h4>
+        <p>Converges smoothly to minimum in reasonable number of epochs.</p>
+      </div>
+      <div class="card-item" style="border-top:3px solid #f43f5e">
+        <h4>Too Low LR 🐌</h4>
+        <p>Converges but extremely slowly. Wastes computation time.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOPIC: Constrained Optimization & KKT -->
+  <div class="topic">
+    <div class="topic-header">
+      <div class="topic-icon" style="background:rgba(245,158,11,0.1)">⛓️</div>
+      <div><h3>Constrained Optimization & KKT Conditions</h3><small>OPTIMIZATION WITH CONSTRAINTS</small></div>
+    </div>
+    <p>Real-world optimization problems often have constraints. For example, maximizing profit subject to a budget constraint, or training an SVM where you need to find a margin subject to classification correctness.</p>
+
+    <div class="formula-box">
+      <div class="formula-label">KKT (Karush-Kuhn-Tucker) Conditions</div>
+      \[\text{Problem: } \min f(x) \text{ s.t. } g_i(x) \leq 0, \; h_j(x) = 0\]
+      \[L(x, \lambda, \mu) = f(x) + \sum_i \lambda_i g_i(x) + \sum_j \mu_j h_j(x)\]
+      \[\nabla_x L = 0, \quad \lambda_i \geq 0, \quad \lambda_i g_i(x^*) = 0\]
+    </div>
+
+    <div class="code-block">
+      <div class="code-header">
+        <div class="code-dots"><i></i><i></i><i></i></div>
+        <span>constrained_optimization.py</span>
+      </div>
+      <pre><code class="language-python">from scipy.optimize import minimize
+import numpy as np
+
+# ── Portfolio Optimization ────────────────────────────────────────
+# Maximize return subject to: sum of weights = 1, each weight >= 0
+# Equivalent: minimize negative return
+
+# Expected returns of 4 assets
+returns = np.array([0.10, 0.15, 0.08, 0.12])  # 10%, 15%, 8%, 12%
+cov_matrix = np.array([
+    [0.05, 0.01, 0.02, 0.01],
+    [0.01, 0.09, 0.01, 0.02],
+    [0.02, 0.01, 0.04, 0.01],
+    [0.01, 0.02, 0.01, 0.06]
+])
+
+def portfolio_risk(weights):
+    """Portfolio variance (risk)"""
+    return weights @ cov_matrix @ weights
+
+def neg_sharpe(weights):
+    """Minimize negative Sharpe ratio = maximize Sharpe"""
+    port_return = weights @ returns
+    port_risk = np.sqrt(portfolio_risk(weights))
+    return -(port_return / port_risk)  # risk-free rate = 0
+
+# Constraints
+constraints = [{'type': 'eq', 'fun': lambda w: np.sum(w) - 1}]  # sum = 1
+bounds = [(0, 1)] * 4  # each weight between 0 and 1
+
+# Initial guess: equal weights
+w0 = np.array([0.25, 0.25, 0.25, 0.25])
+result = minimize(neg_sharpe, w0, method='SLSQP',
+                  bounds=bounds, constraints=constraints)
+
+w_opt = result.x
+print("=== OPTIMAL PORTFOLIO ===")
+assets = ['Asset A', 'Asset B', 'Asset C', 'Asset D']
+for asset, w in zip(assets, w_opt):
+    print(f"  {asset}: {w:.1%}")
+print(f"\nExpected Return : {w_opt @ returns:.2%}")
+print(f"Portfolio Risk  : {np.sqrt(portfolio_risk(w_opt)):.2%}")
+print(f"Sharpe Ratio   : {-result.fun:.4f}")
+</code></pre>
+    </div>
+  </div>
+
+  <!-- TOPIC: Least Squares -->
+  <div class="topic">
+    <div class="topic-header">
+      <div class="topic-icon" style="background:rgba(245,158,11,0.1)">📐</div>
+      <div><h3>Least Squares Optimization</h3><small>THE CLOSED-FORM SOLUTION</small></div>
+    </div>
+    <p>The Ordinary Least Squares (OLS) method finds the line (or hyperplane) that minimizes the sum of squared residuals. It has a beautiful closed-form solution called the <strong>Normal Equation</strong>.</p>
+
+    <div class="formula-box">
+      <div class="formula-label">Normal Equation (Closed-form OLS Solution)</div>
+      \[\hat{\beta} = (X^T X)^{-1} X^T y\]
+      \[\text{Minimizes: } \| y - X\beta \|^2 = \sum_{i=1}^{n}(y_i - \hat{y}_i)^2\]
+    </div>
+
+    <div class="code-block">
+      <div class="code-header">
+        <div class="code-dots"><i></i><i></i><i></i></div>
+        <span>least_squares.py</span>
+      </div>
+      <pre><code class="language-python">import numpy as np
+from scipy.linalg import lstsq
+
+# ── Normal Equation (from scratch) ───────────────────────────────
+np.random.seed(42)
+n = 50
+X_raw = np.random.uniform(0, 10, n)
+y = 2.5 * X_raw + 1.0 + np.random.normal(0, 2, n)
+
+# Add bias column (intercept)
+X = np.column_stack([np.ones(n), X_raw])  # [1, x]
+
+# Normal Equation: β = (X'X)⁻¹ X'y
+beta = np.linalg.inv(X.T @ X) @ X.T @ y
+print(f"Normal Equation: intercept={beta[0]:.4f}, slope={beta[1]:.4f}")
+print(f"True values:     intercept=1.0000, slope=2.5000")
+
+# ── Using scipy.linalg.lstsq (numerically more stable) ───────────
+beta_lstsq, residuals, rank, sv = lstsq(X, y)
+print(f"\nlstsq result: intercept={beta_lstsq[0]:.4f}, slope={beta_lstsq[1]:.4f}")
+
+# ── Residuals & R² ────────────────────────────────────────────────
+y_pred = X @ beta
+ss_res = np.sum((y - y_pred)**2)
+ss_tot = np.sum((y - np.mean(y))**2)
+r2 = 1 - ss_res/ss_tot
+print(f"\nR² Score: {r2:.4f}")
+print(f"RMSE: {np.sqrt(ss_res/n):.4f}")
+
+# ── When to use Gradient Descent vs Normal Equation ───────────────
+print("\n=== COMPARISON ===")
+print("Normal Equation: ✅ Exact, no hyperparams, ❌ O(n³) — slow for large n")
+print("Gradient Descent: ✅ Scalable, ❌ Needs learning rate tuning")
+</code></pre>
+    </div>
+
+    <div class="resources">
+      <h4>📚 Further Reading</h4>
+      <ul>
+        <li><span class="res-tag" style="background:rgba(245,158,11,0.1);color:#f59e0b">COURSE</span> <a href="https://www.coursera.org/learn/machine-learning" target="_blank">Andrew Ng — Machine Learning (Optimization chapters)</a></li>
+        <li><span class="res-tag" style="background:rgba(0,212,255,0.1);color:#00d4ff">BOOK</span> <a href="https://d2l.ai/" target="_blank">Dive into Deep Learning — Optimization chapter (free)</a></li>
+        <li><span class="res-tag" style="background:rgba(16,185,129,0.1);color:#10b981">DOCS</span> <a href="https://docs.scipy.org/doc/scipy/reference/optimize.html" target="_blank">SciPy Optimize Documentation</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== UNIT IV ===== -->
+<section class="unit-section u4" id="unit4">
+  <div class="unit-header">
+    <div class="unit-num">Unit IV</div>
+    <div class="unit-title-block">
+      <h2>Data Handling & Visualization</h2>
+      <p>Preprocessing, transformation, regression, classification, and visual storytelling</p>
+    </div>
+  </div>
+
+  <!-- TOPIC: Data Pre-processing -->
+  <div class="topic">
+    <div class="topic-header">
+      <div class="topic-icon" style="background:rgba(16,185,129,0.1)">🧹</div>
+      <div><h3>Data Preprocessing & Preparation</h3><small>THE 80% OF DATA SCIENCE</small></div>
+    </div>
+    <p>Data scientists spend ~80% of their time on data cleaning and preprocessing. Raw data is messy — it has missing values, wrong formats, inconsistencies, and noise.</p>
+
+    <div class="flow">
+      <div class="flow-step"><div class="step-num">1</div><div class="step-label">Collect Raw Data</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><div class="step-num">2</div><div class="step-label">Handle Missing</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><div class="step-num">3</div><div class="step-label">Remove Duplicates</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><div class="step-num">4</div><div class="step-label">Encode Categoricals</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><div class="step-num">5</div><div class="step-label">Scale Features</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><div class="step-num">6</div><div class="step-label">Train/Test Split</div></div>
+    </div>
+
+    <div class="code-block">
+      <div class="code-header">
+        <div class="code-dots"><i></i><i></i><i></i></div>
+        <span>preprocessing.py</span>
+      </div>
+      <pre><code class="language-python">import pandas as pd
+import numpy as np
+from sklearn.preprocessing import StandardScaler, MinMaxScaler, LabelEncoder
+from sklearn.impute import SimpleImputer
+
+# ── Create a messy dataset ────────────────────────────────────────
+data = {
+    'age':    [25, None, 35, 28, None, 45, 22, 38, None, 30],
+    'salary': [50000, 60000, None, 72000, 55000, None, 42000, 80000, 65000, None],
+    'city':   ['NYC', 'LA', 'NYC', 'Chicago', 'LA', 'NYC', 'LA', 'Chicago', 'NYC', None],
+    'bought': ['Yes', 'No', 'Yes', 'Yes', 'No', 'Yes', 'No', 'Yes', 'No', 'Yes']
+}
+df = pd.DataFrame(data)
+
+print("=== RAW DATA ===")
+print(df)
+print(f"\nMissing values:\n{df.isnull().sum()}")
+
+# ── 1. Handle Missing Values ──────────────────────────────────────
+# Numeric: fill with median (robust to outliers)
+df['age'].fillna(df['age'].median(), inplace=True)
+df['salary'].fillna(df['salary'].median(), inplace=True)
+# Categorical: fill with mode
+df['city'].fillna(df['city'].mode()[0], inplace=True)
+print(f"\nAfter imputation — Missing: {df.isnull().sum().sum()}")
+
+# ── 2. Encode Categorical Variables ──────────────────────────────
+# Label Encoding (for binary / ordinal)
+le = LabelEncoder()
+df['bought_encoded'] = le.fit_transform(df['bought'])
+
+# One-Hot Encoding (for nominal multi-category)
+df_encoded = pd.get_dummies(df, columns=['city'], prefix='city')
+print(f"\nAfter encoding shape: {df_encoded.shape}")
+
+# ── 3. Feature Scaling ────────────────────────────────────────────
+features = ['age', 'salary']
+
+# Standard Scaler: mean=0, std=1 (use for GD, PCA, SVMs)
+scaler_std = StandardScaler()
+df_std = df[features].copy()
+df_std[features] = scaler_std.fit_transform(df[features])
+print("\nStandardized (z-score):")
+print(df_std.describe().round(2))
+
+# MinMax Scaler: scales to [0, 1] (use for neural networks, KNN)
+scaler_mm = MinMaxScaler()
+df_mm = df[features].copy()
+df_mm[features] = scaler_mm.fit_transform(df[features])
+print("\nMin-Max Scaled (0-1):")
+print(df_mm.describe().round(2))
+</code></pre>
+    </div>
+  </div>
+
+  <!-- TOPIC: Regression & Classification -->
+  <div class="topic">
+    <div class="topic-header">
+      <div class="topic-icon" style="background:rgba(16,185,129,0.1)">🤖</div>
+      <div><h3>Regression & Classification</h3><small>SUPERVISED LEARNING FUNDAMENTALS</small></div>
+    </div>
+    <p>These are the two main types of supervised learning problems. The difference is in what you're predicting:</p>
+
+    <div class="cards-grid" style="grid-template-columns:repeat(2,1fr)">
+      <div class="card-item" style="border-top:3px solid #10b981">
+        <span class="card-emoji">📈</span>
+        <h4>Regression</h4>
+        <p>Predicts a <strong>continuous value</strong>. Examples: house prices, temperature, stock prices, salary. Output is a number.</p>
+      </div>
+      <div class="card-item" style="border-top:3px solid #00d4ff">
+        <span class="card-emoji">🏷️</span>
+        <h4>Classification</h4>
+        <p>Predicts a <strong>category/label</strong>. Examples: spam/not spam, disease yes/no, digit 0-9. Output is a class.</p>
+      </div>
+    </div>
+
+    <div class="code-block">
+      <div class="code-header">
+        <div class="code-dots"><i></i><i></i><i></i></div>
+        <span>regression_classification.py</span>
+      </div>
+      <pre><code class="language-python">from sklearn.linear_model import LinearRegression, LogisticRegression
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import accuracy_score, classification_report, r2_score
+from sklearn.datasets import load_iris, fetch_california_housing
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+import numpy as np
+
+# ══════════════════════════════════════════
+# REGRESSION: Predict House Prices
+# ══════════════════════════════════════════
+housing = fetch_california_housing()
+X_r, y_r = housing.data, housing.target
+X_train_r, X_test_r, y_train_r, y_test_r = train_test_split(X_r, y_r, test_size=0.2, random_state=42)
+
+lr = LinearRegression()
+lr.fit(X_train_r, y_train_r)
+print(f"LINEAR REGRESSION R²: {r2_score(y_test_r, lr.predict(X_test_r)):.4f}")
+
+# ══════════════════════════════════════════
+# CLASSIFICATION: Predict Iris Flower Species
+# ══════════════════════════════════════════
+iris = load_iris()
+X_c, y_c = iris.data, iris.target
+X_train_c, X_test_c, y_train_c, y_test_c = train_test_split(X_c, y_c, test_size=0.2, random_state=42)
+
+scaler = StandardScaler()
+X_train_s = scaler.fit_transform(X_train_c)
+X_test_s = scaler.transform(X_test_c)
+
+# Compare 3 classifiers
+classifiers = {
+    'Logistic Regression': LogisticRegression(),
+    'Decision Tree':       DecisionTreeClassifier(random_state=42),
+    'Random Forest':       RandomForestClassifier(n_estimators=100, random_state=42)
+}
+print("\n=== CLASSIFIER COMPARISON ===")
+for name, clf in classifiers.items():
+    clf.fit(X_train_s, y_train_c)
+    acc = accuracy_score(y_test_c, clf.predict(X_test_s))
+    print(f"  {name:<25}: {acc:.2%}")
+
+# Detailed report for best model
+rf = RandomForestClassifier(n_estimators=100, random_state=42)
+rf.fit(X_train_s, y_train_c)
+print("\nDetailed Classification Report (Random Forest):")
+print(classification_report(y_test_c, rf.predict(X_test_s),
+                            target_names=iris.target_names))
+</code></pre>
+    </div>
+  </div>
+
+  <!-- TOPIC: Text Data -->
+  <div class="topic">
+    <div class="topic-header">
+      <div class="topic-icon" style="background:rgba(16,185,129,0.1)">📝</div>
+      <div><h3>Handling Text Data</h3><small>NLP PREPROCESSING</small></div>
+    </div>
+    <p>Text is unstructured data. Before feeding it to any model, it needs to be converted to numbers. The pipeline typically involves tokenization, stopword removal, and vectorization.</p>
+
+    <div class="code-block">
+      <div class="code-header">
+        <div class="code-dots"><i></i><i></i><i></i></div>
+        <span>text_preprocessing.py</span>
+      </div>
+      <pre><code class="language-python">from sklearn.feature_extraction.text import CountVectorizer, TfidfVectorizer
+import re
+
+# Sample documents
+docs = [
+    "Data science is awesome and very powerful",
+    "Machine learning is a subset of data science",
+    "Python is great for data analysis and science",
+    "Deep learning uses neural networks for learning"
+]
+
+# ── Basic Text Cleaning ───────────────────────────────────────────
+def clean_text(text):
+    text = text.lower()                          # lowercase
+    text = re.sub(r'[^a-z\s]', '', text)         # remove special chars
+    text = re.sub(r'\s+', ' ', text).strip()     # remove extra spaces
+    return text
+
+cleaned = [clean_text(d) for d in docs]
+
+# ── Bag of Words (CountVectorizer) ────────────────────────────────
+cv = CountVectorizer(stop_words='english')
+bow_matrix = cv.fit_transform(cleaned)
+print("=== BAG OF WORDS ===")
+print(f"Vocabulary size: {len(cv.vocabulary_)}")
+print(f"Matrix shape: {bow_matrix.shape}")
+
+import pandas as pd
+bow_df = pd.DataFrame(bow_matrix.toarray(), columns=cv.get_feature_names_out())
+print(bow_df)
+
+# ── TF-IDF (better than raw counts!) ─────────────────────────────
+tfidf = TfidfVectorizer(stop_words='english', max_features=10)
+tfidf_matrix = tfidf.fit_transform(cleaned)
+
+print("\n=== TF-IDF (Top features) ===")
+tfidf_df = pd.DataFrame(tfidf_matrix.toarray(), columns=tfidf.get_feature_names_out())
+print(tfidf_df.round(3))
+
+# ── What is TF-IDF? ───────────────────────────────────────────────
+print("\nTF-IDF = Term Frequency × Inverse Document Frequency")
+print("Words common across ALL docs get low weight (like 'the')")
+print("Words specific to ONE doc get high weight (discriminative)")
+</code></pre>
+    </div>
+
+    <div class="formula-box">
+      <div class="formula-label">TF-IDF Formula</div>
+      \[\text{TF-IDF}(t, d) = \underbrace{\frac{f_{t,d}}{\sum_{t'} f_{t',d}}}_{\text{TF: term freq in doc}} \times \underbrace{\log\!\frac{N}{df_t}}_{\text{IDF: rarity across docs}}\]
+    </div>
+  </div>
+
+  <!-- TOPIC: Data Visualization -->
+  <div class="topic">
+    <div class="topic-header">
+      <div class="topic-icon" style="background:rgba(16,185,129,0.1)">🎨</div>
+      <div><h3>Data Visualization</h3><small>TELLING STORIES WITH DATA</small></div>
+    </div>
+    <p>Visualization is how we communicate insights. The right chart for the right data is crucial. Using the wrong chart can mislead rather than inform.</p>
+
+    <div class="visual-box">
+      <h4>📊 CHART TYPE SELECTOR</h4>
+      <div style="overflow-x:auto">
+        <table class="comp-table" style="font-size:0.82rem">
+          <tr><th>Chart Type</th><th>Use When</th><th>Examples</th><th>Python</th></tr>
+          <tr><td>📊 Bar Chart</td><td>Compare categories</td><td>Sales by region, votes by party</td><td>plt.bar()</td></tr>
+          <tr><td>📈 Line Chart</td><td>Show trends over time</td><td>Stock prices, temperature over days</td><td>plt.plot()</td></tr>
+          <tr><td>⭕ Scatter Plot</td><td>Show relationship between 2 vars</td><td>Height vs weight, study vs score</td><td>plt.scatter()</td></tr>
+          <tr><td>🔔 Histogram</td><td>Show distribution of 1 variable</td><td>Age distribution, salary distribution</td><td>plt.hist()</td></tr>
+          <tr><td>📦 Box Plot</td><td>Show distribution + outliers</td><td>Salary by job title, test scores by school</td><td>plt.boxplot()</td></tr>
+          <tr><td>🌡️ Heatmap</td><td>Show correlation matrix or 2D data</td><td>Feature correlations, confusion matrix</td><td>sns.heatmap()</td></tr>
+          <tr><td>🥧 Pie Chart</td><td>Show proportions (≤5 categories)</td><td>Market share, budget allocation</td><td>plt.pie()</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="code-block">
+      <div class="code-header">
+        <div class="code-dots"><i></i><i></i><i></i></div>
+        <span>visualization_showcase.py</span>
+      </div>
+      <pre><code class="language-python">import matplotlib.pyplot as plt
+import seaborn as sns
+import numpy as np
+import pandas as pd
+
+# Create a comprehensive visualization dashboard
+fig, axes = plt.subplots(2, 3, figsize=(15, 10))
+fig.suptitle('Data Visualization Showcase', fontsize=16, fontweight='bold')
+
+# 1. Line Chart — Time Series
+months = range(1, 13)
+sales = [12, 15, 11, 18, 22, 19, 25, 21, 17, 23, 28, 30]
+axes[0,0].plot(months, sales, 'o-', color='#00d4ff', linewidth=2)
+axes[0,0].fill_between(months, sales, alpha=0.1, color='#00d4ff')
+axes[0,0].set_title('Monthly Sales (Line Chart)')
+
+# 2. Bar Chart — Category Comparison
+categories = ['A', 'B', 'C', 'D']
+values = [25, 42, 31, 55]
+colors = ['#7c3aed','#f59e0b','#10b981','#f43f5e']
+axes[0,1].bar(categories, values, color=colors, alpha=0.85)
+axes[0,1].set_title('Category Comparison (Bar Chart)')
+
+# 3. Scatter Plot — Correlation
+np.random.seed(42)
+x = np.random.normal(0, 1, 100)
+y = 2 * x + np.random.normal(0, 0.5, 100)
+axes[0,2].scatter(x, y, alpha=0.6, c='#10b981', edgecolors='none')
+axes[0,2].set_title('Scatter Plot (Relationship)')
+
+# 4. Histogram — Distribution
+data = np.random.normal(170, 10, 500)
+axes[1,0].hist(data, bins=30, color='#7c3aed', alpha=0.7, edgecolor='none')
+axes[1,0].axvline(np.mean(data), color='#f59e0b', linestyle='--', label='Mean')
+axes[1,0].set_title('Height Distribution (Histogram)')
+
+# 5. Box Plot — Spread + Outliers
+groups = [np.random.normal(50+i*10, 8+i, 50) for i in range(4)]
+axes[1,1].boxplot(groups, labels=['Q1','Q2','Q3','Q4'])
+axes[1,1].set_title('Quarterly Performance (Box Plot)')
+
+# 6. Heatmap — Correlation Matrix
+df = pd.DataFrame(np.random.randn(50, 5), columns=['A','B','C','D','E'])
+df['B'] = df['A'] * 0.9 + np.random.randn(50) * 0.1
+corr = df.corr()
+im = axes[1,2].imshow(corr, cmap='RdYlGn', vmin=-1, vmax=1)
+axes[1,2].set_xticks(range(5)); axes[1,2].set_yticks(range(5))
+axes[1,2].set_xticklabels(df.columns); axes[1,2].set_yticklabels(df.columns)
+axes[1,2].set_title('Correlation Heatmap')
+plt.colorbar(im, ax=axes[1,2])
+
+plt.tight_layout()
+plt.savefig('visualization_showcase.png', dpi=150, bbox_inches='tight')
+plt.show()
+print("✅ Dashboard saved!")
+</code></pre>
+    </div>
+
+    <div class="resources">
+      <h4>📚 Further Reading</h4>
+      <ul>
+        <li><span class="res-tag" style="background:rgba(16,185,129,0.1);color:#10b981">GALLERY</span> <a href="https://matplotlib.org/stable/gallery/" target="_blank">Matplotlib Gallery — Chart examples with code</a></li>
+        <li><span class="res-tag" style="background:rgba(0,212,255,0.1);color:#00d4ff">DOCS</span> <a href="https://seaborn.pydata.org/examples/" target="_blank">Seaborn Example Gallery</a></li>
+        <li><span class="res-tag" style="background:rgba(124,58,237,0.1);color:#7c3aed">TOOL</span> <a href="https://plotly.com/python/" target="_blank">Plotly Python — Interactive Visualizations</a></li>
+        <li><span class="res-tag" style="background:rgba(245,158,11,0.1);color:#f59e0b">REFERENCE</span> <a href="https://www.data-to-viz.com/" target="_blank">From Data to Viz — Chart Type Decision Tree</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== UNIT V ===== -->
+<section class="unit-section u5" id="unit5">
+  <div class="unit-header">
+    <div class="unit-num">Unit V</div>
+    <div class="unit-title-block">
+      <h2>Data Science Tools & Techniques</h2>
+      <p>R, Python libraries (SciPy, scikit-learn, PyBrain), Weka, and the ecosystem</p>
+    </div>
+  </div>
+
+  <!-- TOPIC: Tools Overview -->
+  <div class="topic">
+    <div class="topic-header">
+      <div class="topic-icon" style="background:rgba(244,63,94,0.1)">🛠️</div>
+      <div><h3>The Data Science Ecosystem</h3><small>TOOLS COMPARISON</small></div>
+    </div>
+    <p>The data science landscape has multiple tools and programming environments. Each has its strengths. Here's a guide to navigating them:</p>
+
+    <table class="comp-table">
+      <tr><th>Tool</th><th>Language</th><th>Strength</th><th>Best For</th><th>Learning Curve</th></tr>
+      <tr><td>🐍 Python</td><td>Python</td><td>ML, DL, General Purpose</td><td>Production systems, research</td><td>⭐⭐ Medium</td></tr>
+      <tr><td>📊 R</td><td>R</td><td>Statistics, Visualization</td><td>Statistical research, academia</td><td>⭐⭐ Medium</td></tr>
+      <tr><td>🔵 Octave</td><td>Octave/MATLAB</td><td>Matrix operations</td><td>Signal processing, academic</td><td>⭐ Easy</td></tr>
+      <tr><td>🟢 Scilab</td><td>Scilab</td><td>Numerical computing</td><td>Engineering, simulations</td><td>⭐ Easy</td></tr>
+      <tr><td>☕ Weka</td><td>Java (GUI)</td><td>ML algorithms, GUI</td><td>Education, quick ML experiments</td><td>⭐ Easy</td></tr>
+    </table>
+
+    <div class="info-box blue">
+      <span class="info-icon">💡</span>
+      <div><strong>Industry Choice:</strong> Python dominates industry (used by 70%+ of data scientists) due to its vast ecosystem. R is preferred in academic statistics. They complement each other perfectly.</div>
+    </div>
+  </div>
+
+  <!-- TOPIC: SciPy -->
+  <div class="topic">
+    <div class="topic-header">
+      <div class="topic-icon" style="background:rgba(244,63,94,0.1)">🔬</div>
+      <div><h3>SciPy — Scientific Python</h3><small>MATHEMATICS & STATISTICS</small></div>
+    </div>
+    <p>SciPy extends NumPy with a rich collection of scientific algorithms: optimization, integration, interpolation, signal processing, statistics, and linear algebra.</p>
+
+    <div class="code-block">
+      <div class="code-header">
+        <div class="code-dots"><i></i><i></i><i></i></div>
+        <span>scipy_tutorial.py</span>
+      </div>
+      <pre><code class="language-python">import numpy as np
+from scipy import stats, optimize, integrate, linalg
+
+print("=" * 55)
+print("SciPy MODULES DEMONSTRATION")
+print("=" * 55)
+
+# ── 1. scipy.stats — Statistical tests & distributions ───────────
+print("\n🔬 scipy.stats:")
+data1 = np.random.normal(5, 2, 100)
+data2 = np.random.normal(5.5, 2, 100)
+t_stat, p = stats.ttest_ind(data1, data2)
+print(f"  t-test: t={t_stat:.3f}, p={p:.4f}")
+print(f"  Normality test (Shapiro): p={stats.shapiro(data1).pvalue:.4f}")
+
+# ── 2. scipy.optimize — Optimization ─────────────────────────────
+print("\n⚡ scipy.optimize:")
+f = lambda x: x**4 - 4*x**2 + 4*x
+result = optimize.minimize_scalar(f, bounds=(-3, 3), method='bounded')
+print(f"  Min of f(x)=x⁴-4x²+4x at x={result.x:.4f}, f={result.fun:.4f}")
+
+# Find root: f(x) = x³ - 2x - 5 = 0
+root = optimize.brentq(lambda x: x**3 - 2*x - 5, 1, 3)
+print(f"  Root of x³-2x-5: x={root:.6f}")
+
+# ── 3. scipy.integrate — Numerical integration ────────────────────
+print("\n∫ scipy.integrate:")
+result, error = integrate.quad(lambda x: np.sin(x), 0, np.pi)
+print(f"  ∫sin(x)dx from 0 to π = {result:.6f} (exact=2.0)")
+
+# ── 4. scipy.linalg — Linear algebra ─────────────────────────────
+print("\n🔢 scipy.linalg:")
+A = np.array([[2, 1], [1, 3]])
+b = np.array([8, 13])
+x = linalg.solve(A, b)  # Solve Ax = b
+print(f"  Solution to Ax=b: x={x}")
+
+eigenvalues, eigenvectors = linalg.eigh(A)
+print(f"  Eigenvalues: {eigenvalues}")
+
+# ── 5. scipy.interpolate ──────────────────────────────────────────
+from scipy import interpolate
+x_pts = np.array([0, 1, 2, 3, 4])
+y_pts = np.array([1, 3, 2, 5, 4])
+f_interp = interpolate.interp1d(x_pts, y_pts, kind='cubic')
+print(f"\n🌊 Cubic spline at x=2.5: {f_interp(2.5):.4f}")
+</code></pre>
+    </div>
+  </div>
+
+  <!-- TOPIC: scikit-learn -->
+  <div class="topic">
+    <div class="topic-header">
+      <div class="topic-icon" style="background:rgba(244,63,94,0.1)">🤖</div>
+      <div><h3>scikit-learn</h3><small>THE ML SWISS ARMY KNIFE</small></div>
+    </div>
+    <p>scikit-learn is the most widely used ML library for Python. It provides a consistent, elegant API for classification, regression, clustering, model selection, and preprocessing.</p>
+
+    <div class="tags">
+      <span class="tag" style="background:rgba(0,212,255,0.1);color:#00d4ff">Classification</span>
+      <span class="tag" style="background:rgba(124,58,237,0.1);color:#7c3aed">Regression</span>
+      <span class="tag" style="background:rgba(16,185,129,0.1);color:#10b981">Clustering</span>
+      <span class="tag" style="background:rgba(245,158,11,0.1);color:#f59e0b">Dimensionality Reduction</span>
+      <span class="tag" style="background:rgba(244,63,94,0.1);color:#f43f5e">Model Selection</span>
+      <span class="tag" style="background:rgba(251,191,36,0.1);color:#fbbf24">Preprocessing</span>
+    </div>
+
+    <div class="code-block">
+      <div class="code-header">
+        <div class="code-dots"><i></i><i></i><i></i></div>
+        <span>sklearn_complete.py</span>
+      </div>
+      <pre><code class="language-python">from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.model_selection import cross_val_score, GridSearchCV
+from sklearn.ensemble import RandomForestClassifier, GradientBoostingClassifier
+from sklearn.svm import SVC
+from sklearn.cluster import KMeans, DBSCAN
+from sklearn.metrics import silhouette_score
+from sklearn.datasets import make_classification, make_blobs
+import numpy as np
+
+# ── 1. ML Pipeline (Best Practice) ───────────────────────────────
+print("=== SKLEARN PIPELINE ===")
+X, y = make_classification(n_samples=500, n_features=10, random_state=42)
+
+# Pipeline: preprocessing + model in one object
+pipeline = Pipeline([
+    ('scaler', StandardScaler()),
+    ('clf', RandomForestClassifier(n_estimators=100, random_state=42))
+])
+scores = cross_val_score(pipeline, X, y, cv=5, scoring='accuracy')
+print(f"Random Forest CV Accuracy: {scores.mean():.4f} ± {scores.std():.4f}")
+
+# ── 2. Hyperparameter Tuning with GridSearchCV ────────────────────
+print("\n=== HYPERPARAMETER TUNING ===")
+param_grid = {
+    'clf__n_estimators': [50, 100],
+    'clf__max_depth': [3, 5, None]
+}
+grid_search = GridSearchCV(pipeline, param_grid, cv=3, scoring='accuracy', n_jobs=-1)
+grid_search.fit(X, y)
+print(f"Best params: {grid_search.best_params_}")
+print(f"Best accuracy: {grid_search.best_score_:.4f}")
+
+# ── 3. Clustering with K-Means ────────────────────────────────────
+print("\n=== K-MEANS CLUSTERING ===")
+X_cluster, _ = make_blobs(n_samples=300, centers=4, random_state=42)
+
+# Find optimal k using Elbow Method & Silhouette
+for k in [2, 3, 4, 5]:
+    km = KMeans(n_clusters=k, random_state=42, n_init=10)
+    labels = km.fit_predict(X_cluster)
+    sil = silhouette_score(X_cluster, labels)
+    print(f"  k={k}: Inertia={km.inertia_:.1f}, Silhouette={sil:.4f}")
+
+# ── 4. SVM (Support Vector Machine) ──────────────────────────────
+print("\n=== SVM CLASSIFIER ===")
+svm_pipe = Pipeline([('scaler', StandardScaler()), ('svm', SVC(kernel='rbf', C=1.0))])
+svm_scores = cross_val_score(svm_pipe, X, y, cv=5)
+print(f"SVM CV Accuracy: {svm_scores.mean():.4f} ± {svm_scores.std():.4f}")
+
+# ── 5. Gradient Boosting ──────────────────────────────────────────
+print("\n=== GRADIENT BOOSTING ===")
+gb_pipe = Pipeline([('scaler', StandardScaler()),
+                    ('gb', GradientBoostingClassifier(n_estimators=100, lr=0.1))])
+gb_scores = cross_val_score(gb_pipe, X, y, cv=5)
+print(f"GB CV Accuracy: {gb_scores.mean():.4f} ± {gb_scores.std():.4f}")
+</code></pre>
+    </div>
+  </div>
+
+  <!-- TOPIC: R Language -->
+  <div class="topic">
+    <div class="topic-header">
+      <div class="topic-icon" style="background:rgba(244,63,94,0.1)">📊</div>
+      <div><h3>R Language for Data Science</h3><small>STATISTICAL COMPUTING</small></div>
+    </div>
+    <p>R is the gold standard for statistical computing and data visualization. The <strong>tidyverse</strong> ecosystem makes data manipulation elegant, and <strong>ggplot2</strong> produces publication-quality plots.</p>
+
+    <div class="code-block">
+      <div class="code-header">
+        <div class="code-dots"><i></i><i></i><i></i></div>
+        <span style="color:#75bfff">analysis.R — R Language</span>
+      </div>
+      <pre><code class="language-python"># R CODE EXAMPLE (for reference — run in R environment)
+# This shows equivalent R vs Python approaches
+
+r_code = '''
+# ── Tidyverse Data Manipulation ──────────────────────────────
+library(tidyverse)
+
+# Read & pipe operations
+result <- mtcars %>%
+  filter(cyl %in% c(4, 6)) %>%      # filter rows
+  group_by(cyl) %>%                  # group by
+  summarise(
+    mean_mpg = mean(mpg),
+    sd_mpg   = sd(mpg),
+    count    = n()
+  ) %>%
+  arrange(desc(mean_mpg))
+
+print(result)
+
+# ── ggplot2 Visualization ─────────────────────────────────────
+library(ggplot2)
+
+ggplot(mtcars, aes(x = wt, y = mpg, color = factor(cyl))) +
+  geom_point(size = 3, alpha = 0.8) +
+  geom_smooth(method = "lm", se = TRUE) +
+  labs(
+    title = "Weight vs MPG by Cylinder Count",
+    x = "Weight (1000 lbs)",
+    y = "Miles per Gallon",
+    color = "Cylinders"
+  ) +
+  theme_minimal()
+
+# ── Statistical Test ──────────────────────────────────────────
+# t-test in R
+t.test(mpg ~ am, data = mtcars, alternative = "two.sided")
+
+# Linear model
+model <- lm(mpg ~ wt + hp + cyl, data = mtcars)
+summary(model)
+'''
+
+# Python equivalent using pandas/matplotlib
+import pandas as pd
+import numpy as np
+
+# Simulating the mtcars analysis in Python
+np.random.seed(42)
+mtcars_sim = pd.DataFrame({
+    'mpg': np.random.normal(20, 5, 32),
+    'cyl': np.random.choice([4, 6, 8], 32),
+    'wt':  np.random.uniform(1.5, 5.5, 32),
+    'hp':  np.random.randint(50, 250, 32)
+})
+
+result = mtcars_sim[mtcars_sim['cyl'].isin([4, 6])]\
+    .groupby('cyl')['mpg']\
+    .agg(mean_mpg='mean', sd_mpg='std', count='count')\
+    .sort_values('mean_mpg', ascending=False)
+
+print("Python equivalent of R tidyverse:")
+print(result.round(2))
+</code></pre>
+    </div>
+  </div>
+
+  <!-- TOPIC: Weka -->
+  <div class="topic">
+    <div class="topic-header">
+      <div class="topic-icon" style="background:rgba(244,63,94,0.1)">☕</div>
+      <div><h3>Weka — GUI-Based ML</h3><small>VISUAL MACHINE LEARNING</small></div>
+    </div>
+    <p>Weka (Waikato Environment for Knowledge Analysis) is a Java-based ML platform with a GUI. It's excellent for learning ML concepts without writing code — drag, drop, and experiment!</p>
+
+    <div class="cards-grid">
+      <div class="card-item">
+        <span class="card-emoji">📊</span>
+        <h4>Explorer</h4>
+        <p>Load datasets (ARFF/CSV), preprocess, visualize, and apply ML algorithms with a few clicks.</p>
+      </div>
+      <div class="card-item">
+        <span class="card-emoji">🔄</span>
+        <h4>Experimenter</h4>
+        <p>Run multiple algorithms on multiple datasets systematically and compare with statistical tests.</p>
+      </div>
+      <div class="card-item">
+        <span class="card-emoji">🔗</span>
+        <h4>KnowledgeFlow</h4>
+        <p>Visual pipeline builder — connect data sources, filters, learners, and evaluators.</p>
+      </div>
+      <div class="card-item">
+        <span class="card-emoji">💬</span>
+        <h4>Workbench</h4>
+        <p>All-in-one interface combining all Weka tools in a unified workspace.</p>
+      </div>
+    </div>
+
+    <div class="info-box green">
+      <span class="info-icon">🎓</span>
+      <div><strong>Learning Tip:</strong> Start with Weka to understand ML concepts visually, then move to Python's scikit-learn for production work. They have compatible algorithms and both support CSV data.</div>
+    </div>
+
+    <div class="resources">
+      <h4>📚 Further Reading & Resources</h4>
+      <ul>
+        <li><span class="res-tag" style="background:rgba(244,63,94,0.1);color:#f43f5e">DOWNLOAD</span> <a href="https://www.cs.waikato.ac.nz/ml/weka/" target="_blank">Weka Official Site — Download & Docs</a></li>
+        <li><span class="res-tag" style="background:rgba(0,212,255,0.1);color:#00d4ff">DOCS</span> <a href="https://scikit-learn.org/stable/user_guide.html" target="_blank">scikit-learn User Guide (comprehensive)</a></li>
+        <li><span class="res-tag" style="background:rgba(124,58,237,0.1);color:#7c3aed">COURSE</span> <a href="https://www.fast.ai/" target="_blank">fast.ai — Practical Deep Learning for Coders</a></li>
+        <li><span class="res-tag" style="background:rgba(16,185,129,0.1);color:#10b981">BOOK</span> <a href="https://scikit-learn.org/stable/tutorial/index.html" target="_blank">scikit-learn Tutorials (official)</a></li>
+        <li><span class="res-tag" style="background:rgba(245,158,11,0.1);color:#f59e0b">PLATFORM</span> <a href="https://www.kaggle.com/learn" target="_blank">Kaggle Learn — Free Hands-on DS Courses</a></li>
+        <li><span class="res-tag" style="background:rgba(244,63,94,0.1);color:#f43f5e">BOOK</span> <a href="https://jakevdp.github.io/PythonDataScienceHandbook/" target="_blank">Python Data Science Handbook (Free Online)</a></li>
+      </ul>
+    </div>
+  </div>
+
+</section>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <p>Data Science & Analytics Complete Course Guide</p>
+  <p style="margin-top:0.5rem;font-size:0.75rem">Built with ❤️ for students | All code examples are runnable with standard Python libraries</p>
+</footer>
+
+<!-- SCRIPTS -->
+<script>
+hljs.highlightAll();
+
+// ── Data Growth Chart ────────────────────────────────────────────
+const dgCtx = document.getElementById('dataGrowthChart').getContext('2d');
+new Chart(dgCtx, {
+  type: 'bar',
+  data: {
+    labels: ['2010','2012','2014','2016','2018','2020','2022','2025'],
+    datasets: [{
+      label: 'Global Data (Zettabytes)',
+      data: [2, 6, 12, 20, 33, 59, 97, 175],
+      backgroundColor: 'rgba(0,212,255,0.25)',
+      borderColor: '#00d4ff',
+      borderWidth: 2,
+      borderRadius: 6,
+    }]
+  },
+  options: {
+    responsive: true,
+    plugins: { legend: { labels: { color: '#8b949e', font: { family: 'Sora' } } } },
+    scales: {
+      x: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#8b949e' } },
+      y: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#8b949e' }, title: { display: true, text: 'Zettabytes', color: '#8b949e' } }
+    }
+  }
+});
+
+// ── Distribution Chart ───────────────────────────────────────────
+const distCtx = document.getElementById('distributionChart').getContext('2d');
+function normalPDF(x, mu, sigma) {
+  return (1 / (sigma * Math.sqrt(2 * Math.PI))) * Math.exp(-0.5 * ((x - mu) / sigma) ** 2);
+}
+const xVals = Array.from({length: 100}, (_, i) => -4 + i * 0.08);
+new Chart(distCtx, {
+  type: 'line',
+  data: {
+    labels: xVals.map(v => v.toFixed(1)),
+    datasets: [
+      {
+        label: 'Normal (μ=0, σ=1)',
+        data: xVals.map(x => normalPDF(x, 0, 1)),
+        borderColor: '#00d4ff', backgroundColor: 'rgba(0,212,255,0.1)',
+        fill: true, pointRadius: 0, borderWidth: 2.5, tension: 0.4
+      },
+      {
+        label: 'Wider (μ=0, σ=1.5)',
+        data: xVals.map(x => normalPDF(x, 0, 1.5)),
+        borderColor: '#7c3aed', backgroundColor: 'rgba(124,58,237,0.08)',
+        fill: true, pointRadius: 0, borderWidth: 2.5, tension: 0.4
+      },
+      {
+        label: 'Shifted (μ=1.5, σ=0.8)',
+        data: xVals.map(x => normalPDF(x, 1.5, 0.8)),
+        borderColor: '#f59e0b', backgroundColor: 'rgba(245,158,11,0.08)',
+        fill: true, pointRadius: 0, borderWidth: 2.5, tension: 0.4
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    plugins: { legend: { labels: { color: '#8b949e', font: { family: 'Sora', size: 11 } } } },
+    scales: {
+      x: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#8b949e', maxTicksLimit: 9 } },
+      y: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#8b949e' } }
+    }
+  }
+});
+
+// ── Gradient Descent Chart ───────────────────────────────────────
+const gdCtx = document.getElementById('gdChart').getContext('2d');
+function simulateGD(lr, epochs=60) {
+  let x = 4.0;
+  const hist = [];
+  for (let i = 0; i < epochs; i++) {
+    const cost = x * x + 5 * x + 4;
+    hist.push(Math.max(0, cost));
+    x -= lr * (2 * x + 5);
+  }
+  return hist;
+}
+const epochs = Array.from({length: 60}, (_, i) => i);
+new Chart(gdCtx, {
+  type: 'line',
+  data: {
+    labels: epochs,
+    datasets: [
+      { label: 'LR=0.5 (too high)', data: simulateGD(0.5), borderColor: '#f43f5e', pointRadius: 0, borderWidth: 2, tension: 0 },
+      { label: 'LR=0.1 (good)', data: simulateGD(0.1), borderColor: '#10b981', pointRadius: 0, borderWidth: 2.5, tension: 0.3 },
+      { label: 'LR=0.01 (slow)', data: simulateGD(0.01), borderColor: '#7c3aed', pointRadius: 0, borderWidth: 2, tension: 0.4 }
+    ]
+  },
+  options: {
+    responsive: true,
+    plugins: { legend: { labels: { color: '#8b949e', font: { family: 'Sora', size: 11 } } },
+               title: { display: true, text: 'Cost vs Epochs', color: '#8b949e', font: {family:'Sora'} }
+    },
+    scales: {
+      x: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#8b949e' }, title: { display:true, text:'Epoch', color:'#8b949e' } },
+      y: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#8b949e' }, title: { display:true, text:'Cost', color:'#8b949e' } }
+    }
+  }
+});
+
+// ── Correlation Chart ────────────────────────────────────────────
+const corrCtx = document.getElementById('corrChart').getContext('2d');
+// Simple scatter to show correlation concept
+function makeCorr(n, r) {
+  const pts = [];
+  for (let i = 0; i < n; i++) {
+    const x = (Math.random() - 0.5) * 4;
+    const noise = Math.sqrt(1 - r*r) * (Math.random() - 0.5) * 4;
+    const y = r * x + noise;
+    pts.push({x, y});
+  }
+  return pts;
+}
+new Chart(corrCtx, {
+  type: 'scatter',
+  data: {
+    datasets: [
+      { label: 'Strong +ve (r=0.9)', data: makeCorr(40, 0.9), backgroundColor: 'rgba(0,212,255,0.6)', pointRadius: 4 },
+      { label: 'No correlation (r≈0)', data: makeCorr(40, 0.0).map(p => ({x:p.x+6, y:p.y})), backgroundColor: 'rgba(245,158,11,0.6)', pointRadius: 4 },
+      { label: 'Strong -ve (r=-0.9)', data: makeCorr(40, -0.9).map(p => ({x:p.x+12, y:p.y})), backgroundColor: 'rgba(244,63,94,0.6)', pointRadius: 4 }
+    ]
+  },
+  options: {
+    responsive: true,
+    plugins: { legend: { labels: { color: '#8b949e', font: { family: 'Sora', size: 11 } } } },
+    scales: {
+      x: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#8b949e' } },
+      y: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#8b949e' } }
+    }
+  }
+});
+</script>
+</body>
+</html>
